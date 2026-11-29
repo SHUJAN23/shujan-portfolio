@@ -186,120 +186,79 @@ export default function Models() {
 
 function AssetCard({ model, onViewModel }) {
   const { title, category, software, tags, polycount, preview, model: modelUrl } = model;
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const hasModel = Boolean(modelUrl);
 
   return (
-    <>
-      <article className="group flex flex-col bg-[#0D0D0D] border border-[rgba(225,220,201,0.08)] rounded-2xl overflow-hidden hover:border-[rgba(225,220,201,0.22)] hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
+    <article className="group flex flex-col bg-[#0D0D0D] border border-[rgba(225,220,201,0.08)] rounded-2xl overflow-hidden hover:border-[rgba(225,220,201,0.22)] hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
 
-        {/* ── Image ── */}
-        <div className="relative aspect-video overflow-hidden bg-[#1A110A] cursor-pointer" onClick={() => setLightboxOpen(true)}>
-          {preview ? (
-            <img
-              src={preview}
-              alt={`${title} preview`}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-            />
-          ) : (
-            <Placeholder title={title} />
-          )}
-
-          {/* Overlay on hover */}
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-
-          {/* Expand icon — always visible, bottom right */}
-          {preview && (
-            <span className="absolute bottom-3 right-3 w-7 h-7 flex items-center justify-center rounded-lg bg-[#000000]/60 border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/50 backdrop-blur-sm pointer-events-none">
-              <ExpandIcon />
-            </span>
-          )}
-
-          {/* Badges */}
-          <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase bg-[#000000]/80 text-[#E1DCC9]/65 border border-[rgba(225,220,201,0.12)] rounded-md font-[Inter] backdrop-blur-sm">
-            {category}
-          </span>
-          {polycount && (
-            <span className="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-mono text-[#E1DCC9]/45 bg-[#000000]/70 border border-[rgba(225,220,201,0.1)] rounded-md backdrop-blur-sm">
-              {polycount}
-            </span>
-          )}
-        </div>
-
-        {/* ── Content ── */}
-        <div className="flex flex-col flex-1 p-5 gap-3">
-
-          {/* Title + software */}
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="text-base font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-snug min-w-0">
-              {title}
-            </h3>
-            <div className="flex gap-1 flex-shrink-0 mt-0.5">
-              {software?.map((sw) => (
-                <span key={sw} className="px-2 py-0.5 text-[9px] font-medium text-[#E1DCC9]/35 border border-[rgba(225,220,201,0.08)] rounded font-[Inter] uppercase tracking-wide">
-                  {sw}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Tags */}
-          {tags?.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {tags.map((tag) => (
-                <span key={tag} className="px-2.5 py-1 text-[11px] font-medium text-[#E1DCC9]/40 bg-[rgba(225,220,201,0.04)] border border-[rgba(225,220,201,0.08)] rounded-md font-[Inter]">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* View Model / Details CTA */}
-          <button
-            onClick={() => onViewModel?.(model)}
-            className="btn btn-outline w-full mt-auto group/btn"
-            aria-label={hasModel ? `View 3D model: ${title}` : `View asset details: ${title}`}
-          >
-            <CubeIcon />
-            {hasModel ? "View 3D Model" : "View Details"}
-            <ArrowIcon />
-          </button>
-        </div>
-      </article>
-
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${title} full image`}
-          >
-            <div className="absolute inset-0 bg-black/90 backdrop-blur-md" onClick={() => setLightboxOpen(false)} aria-hidden="true" />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 max-w-4xl w-full"
-            >
-              <button onClick={() => setLightboxOpen(false)} aria-label="Close" className="absolute -top-4 -right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-[rgba(225,220,201,0.2)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:border-[rgba(225,220,201,0.5)] transition-all">
-                <CloseIcon />
-              </button>
-              <img src={preview} alt={`${title} full view`} className="w-full h-auto max-h-[80vh] object-contain rounded-xl border border-[rgba(225,220,201,0.1)]" />
-              <p className="mt-3 text-center text-sm text-[#E1DCC9]/45 font-[Inter]">{title}</p>
-            </motion.div>
-          </motion.div>
+      {/* ── Image ── */}
+      <div className="relative aspect-video overflow-hidden bg-[#1A110A]">
+        {preview ? (
+          <img
+            src={preview}
+            alt={`${title} preview`}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        ) : (
+          <Placeholder title={title} />
         )}
-      </AnimatePresence>
-    </>
+
+        {/* Overlay on hover */}
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+
+        {/* Badges */}
+        <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase bg-[#000000]/80 text-[#E1DCC9]/65 border border-[rgba(225,220,201,0.12)] rounded-md font-[Inter] backdrop-blur-sm">
+          {category}
+        </span>
+        {polycount && (
+          <span className="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-mono text-[#E1DCC9]/45 bg-[#000000]/70 border border-[rgba(225,220,201,0.1)] rounded-md backdrop-blur-sm">
+            {polycount}
+          </span>
+        )}
+      </div>
+
+      {/* ── Content ── */}
+      <div className="flex flex-col flex-1 p-5 gap-3">
+
+        {/* Title + software */}
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-base font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-snug min-w-0">
+            {title}
+          </h3>
+          <div className="flex gap-1 flex-shrink-0 mt-0.5">
+            {software?.map((sw) => (
+              <span key={sw} className="px-2 py-0.5 text-[9px] font-medium text-[#E1DCC9]/35 border border-[rgba(225,220,201,0.08)] rounded font-[Inter] uppercase tracking-wide">
+                {sw}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Tags */}
+        {tags?.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <span key={tag} className="px-2.5 py-1 text-[11px] font-medium text-[#E1DCC9]/40 bg-[rgba(225,220,201,0.04)] border border-[rgba(225,220,201,0.08)] rounded-md font-[Inter]">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* View Model / Details CTA */}
+        <button
+          onClick={() => onViewModel?.(model)}
+          className="btn btn-outline w-full mt-auto group/btn"
+          aria-label={hasModel ? `View 3D model: ${title}` : `View asset details: ${title}`}
+        >
+          <CubeIcon />
+          {hasModel ? "View 3D Model" : "View Details"}
+          <ArrowIcon />
+        </button>
+      </div>
+    </article>
   );
 }
 

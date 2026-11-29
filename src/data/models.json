@@ -51,6 +51,43 @@
     "model": "",
     "featured": true
   },
+   {
+    "id": "Banyan Tree1",
+    "title": "Banyan Tree",
+    "category": "Props",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "1136 tris",
+    "preview": "assets/images/models/BhaniayanPlant/Plant1.webp",
+    "preview2": "assets/images/models/BhaniayanPlant/Plant2.webp",
+    "preview3": "assets/images/models/BhaniayanPlant/Plant3.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Grass1",
+    "title": "Grass",
+    "category": "Props",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "200 tris",
+    "preview": "assets/images/models/Grass/Grass.webp",
+    "preview3": "assets/images/models/Grass/Grass3.webp",
+    "model": "",
+    "featured": true
+  },
   {
     "id": "BookSelf1",
     "title": "Medival BookSelf",
@@ -196,7 +233,7 @@
     ],
     "polycount": "1087 tris",
     "preview": "assets/images/models/SmallCrate/smallCrate1.webp",
-    "preview2": "assets/images/models/SmallCrate/smallCrate2webp",
+    "preview2": "assets/images/models/SmallCrate/smallCrate2.webp",
     "model": "",
     "featured": true
   },
