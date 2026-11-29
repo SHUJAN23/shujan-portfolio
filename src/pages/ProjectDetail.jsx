@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useCallback, useEffect, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "../components/layout/Container";
@@ -7,7 +7,15 @@ import projectsData from "../data/projects.json";
 
 export default function ProjectDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const project = projectsData.find((p) => p.id === id);
+
+  // Navigate back to /games with the project's category pre-selected
+  function handleBack() {
+    navigate("/games", {
+      state: { category: project?.category ?? null },
+    });
+  }
 
   if (!project) {
     return (
@@ -20,25 +28,36 @@ export default function ProjectDetail() {
 
   return (
     <div className="min-h-screen pb-24">
-      <Container>
 
-        {/* ── Back link ── */}
-        <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4 }}
-          className="pt-8 pb-6"
-        >
-          <Link
-            to="/games"
-            className="inline-flex items-center gap-2 text-sm text-[#E1DCC9]/45 hover:text-[#E1DCC9] font-[Inter] transition-colors group"
+      {/* ── Fixed floating back button ── */}
+      <div className="fixed top-[72px] left-0 right-0 z-[100] pointer-events-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.button
+            onClick={handleBack}
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.35, delay: 0.1 }}
+            className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium font-[Inter] text-amber-400 hover:text-amber-300 bg-[#0f0a06]/80 border border-amber-400/30 hover:border-amber-400/60 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-200 group cursor-pointer"
+            aria-label="Back to projects"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform">
+            <svg
+              xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+              aria-hidden="true"
+              className="group-hover:-translate-x-0.5 transition-transform duration-200"
+            >
               <path d="M19 12H5M12 5l-7 7 7 7" />
             </svg>
             Back to Projects
-          </Link>
-        </motion.div>
+          </motion.button>
+        </div>
+      </div>
+
+      <Container>
+
+        {/* ── Spacer so hero doesn't hide under the fixed button ── */}
+        <div className="pt-20" />
 
         {/* ── Hero image ── */}
         <motion.div
@@ -309,7 +328,7 @@ function Gallery({ images, title }) {
               onError={(e) => { e.target.parentElement.style.background = "#1F150C"; }}
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8 flex items-center justify-center rounded-full bg-black/60 border border-[rgba(225,220,201,0.2)] text-[#E1DCC9]/70">
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8 flex items-center justify-center rounded-full bg-black/60 border border-amber-400/30 text-amber-400">
                 <ExpandIcon />
               </span>
             </div>
@@ -364,7 +383,7 @@ function Gallery({ images, title }) {
               <button
                 onClick={(e) => { e.stopPropagation(); goPrev(); }}
                 aria-label="Previous screenshot"
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-[rgba(225,220,201,0.18)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:bg-[#1F150C] hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                   fill="none" stroke="currentColor" strokeWidth="2"
@@ -379,7 +398,7 @@ function Gallery({ images, title }) {
               <button
                 onClick={(e) => { e.stopPropagation(); goNext(); }}
                 aria-label="Next screenshot"
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-[rgba(225,220,201,0.18)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:bg-[#1F150C] hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                   fill="none" stroke="currentColor" strokeWidth="2"
@@ -393,7 +412,7 @@ function Gallery({ images, title }) {
             <button
               onClick={(e) => { e.stopPropagation(); close(); }}
               aria-label="Close lightbox"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-[rgba(225,220,201,0.2)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 z-10"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-amber-400/30 text-amber-400 hover:text-amber-300 hover:border-amber-400/60 transition-all duration-200 z-10"
             >
               <CloseIcon />
             </button>
@@ -583,7 +602,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
 
           {/* Zoom hint */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 w-9 h-9 flex items-center justify-center rounded-full bg-black/60 border border-[rgba(225,220,201,0.2)] text-[#E1DCC9]/70">
+            <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 w-9 h-9 flex items-center justify-center rounded-full bg-black/60 border border-amber-400/30 text-amber-400">
               <ExpandIcon />
             </span>
           </div>
@@ -632,14 +651,14 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
             <button
               onClick={goPrev}
               aria-label="Previous asset"
-              className="absolute left-3 top-[calc(clamp(280px,44vw,520px)/2)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/55 hover:text-[#E1DCC9] hover:bg-[#1F150C] hover:border-[rgba(225,220,201,0.35)] transition-all duration-200 backdrop-blur-sm z-10"
+              className="absolute left-3 top-[calc(clamp(280px,44vw,520px)/2)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
             </button>
             <button
               onClick={goNext}
               aria-label="Next asset"
-              className="absolute right-3 top-[calc(clamp(280px,44vw,520px)/2)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/55 hover:text-[#E1DCC9] hover:bg-[#1F150C] hover:border-[rgba(225,220,201,0.35)] transition-all duration-200 backdrop-blur-sm z-10"
+              className="absolute right-3 top-[calc(clamp(280px,44vw,520px)/2)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
             </button>
@@ -749,7 +768,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               <button
                 onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i - 1 + total) % total); }}
                 aria-label="Previous asset"
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-[rgba(225,220,201,0.18)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:bg-[#1F150C] hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
@@ -760,7 +779,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               <button
                 onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i + 1) % total); }}
                 aria-label="Next asset"
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-[rgba(225,220,201,0.18)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:bg-[#1F150C] hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
               </button>
@@ -770,7 +789,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
             <button
               onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
               aria-label="Close"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-[rgba(225,220,201,0.2)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 z-10"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-amber-400/30 text-amber-400 hover:text-amber-300 hover:border-amber-400/60 transition-all duration-200 z-10"
             >
               <CloseIcon />
             </button>

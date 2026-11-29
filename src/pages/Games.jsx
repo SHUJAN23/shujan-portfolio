@@ -1,50 +1,40 @@
-import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useState, useMemo, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "../components/layout/Container";
 import projectsData from "../data/projects.json";
 
 // ── Category definitions ──────────────────────────────────────────────────────
-// bg images use real project thumbnails that already exist on disk.
 
 const CATEGORIES = [
   {
     id: "Environment Art",
     title: "Environment Art",
-    description: "I create real-time environments.",
-    skills: ["Landscape", "Foliage", "Lighting", "Composition"],
-    // Ruins thumbnail — a strong environment hero shot
-    bgImage: "/assets/images/Projects/Ruins1/Shot1.png",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"
-        strokeLinejoin="round" aria-hidden="true">
-        <path d="M3 17l4-8 4 4 3-5 4 9H3z" />
-        <path d="M3 20h18" />
-      </svg>
-    ),
+    index: "01",
+    subtitle: "Landscapes · Architecture · Foliage",
+    // 3-image collage: one large left + two stacked right
+    collage: [
+      "/assets/images/Projects/Ruins1/Shot1.png",
+      "/assets/images/Projects/Shattered Peaks/Shot1.png",
+      "/assets/images/Projects/Lake-Landscape/Shot1.png",
+    ],
   },
   {
     id: "Game Development",
-    title: "Games",
-    description: "I connect assets and systems to create playable experiences.",
-    skills: ["Gameplay", "C#", "Physics", "AI"],
-    // Scrap Wars thumbnail — an actual game screenshot
-    bgImage: "/assets/images/models/ScrapWars.png",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"
-        strokeLinejoin="round" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="3" />
-        <path d="M12 10v4M10 12h4" />
-        <circle cx="17" cy="12" r="1" fill="currentColor" stroke="none" />
-        <circle cx="19" cy="10" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
+    title: "Game Development",
+    index: "02",
+    subtitle: "Unity · Three.js · Python",
+    // 4 equal thumbnails in a horizontal strip
+    strip: [
+      "/assets/images/models/ScrapWars.png",
+      "/assets/images/models/HellDrive.png",
+      "/assets/images/models/Abb1.png",
+      "/assets/images/models/COC.png",
+    ],
   },
 ];
 
-// ── Animation variants ─────────────────────────────────────────────────────────
+// ── Project-card animation ─────────────────────────────────────────────────────
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -58,8 +48,19 @@ const cardVariants = {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function Projects() {
-  // null = landing (no category selected yet)
+  const location = useLocation();
   const [selectedCategory, setSelectedCategory] = useState(null);
+
+  // When navigating back from a project detail page, the category is passed
+  // as router state so we restore the selection automatically.
+  useEffect(() => {
+    const incoming = location.state?.category;
+    if (incoming) {
+      setSelectedCategory(incoming);
+      // Clear the state so a manual refresh doesn't re-apply it
+      window.history.replaceState({}, "");
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const filtered = useMemo(
     () =>
@@ -98,7 +99,7 @@ export default function Projects() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-8"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-5 py-8"
         >
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
@@ -130,9 +131,8 @@ export default function Projects() {
               {/* Section header row */}
               <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[rgba(225,220,201,0.07)]">
                 <div className="flex items-center gap-3">
-                  {/* Category icon (amber tinted) */}
-                  <span className="text-amber-400/80">
-                    {CATEGORIES.find((c) => c.id === selectedCategory)?.icon}
+                  <span className="text-xs font-mono text-amber-400/70">
+                    {CATEGORIES.find((c) => c.id === selectedCategory)?.index}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#E1DCC9] font-[Space_Grotesk]">
                     {CATEGORIES.find((c) => c.id === selectedCategory)?.title ?? selectedCategory}
@@ -143,15 +143,11 @@ export default function Projects() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  {/* Switch to the other category */}
                   {otherCategory && (
                     <button
                       onClick={() => setSelectedCategory(otherCategory.id)}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium font-[Inter] border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/50 hover:border-[rgba(225,220,201,0.35)] hover:text-[#E1DCC9] transition-all duration-200 cursor-pointer"
                     >
-                      <span className="scale-75 opacity-70">
-                        {otherCategory.icon}
-                      </span>
                       View {otherCategory.title}
                       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -161,8 +157,6 @@ export default function Projects() {
                       </svg>
                     </button>
                   )}
-
-                  {/* Back to landing */}
                   <button
                     onClick={() => setSelectedCategory(null)}
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium font-[Inter] text-[#E1DCC9]/30 hover:text-[#E1DCC9]/60 transition-colors duration-200 cursor-pointer"
@@ -195,7 +189,7 @@ export default function Projects() {
           )}
         </AnimatePresence>
 
-        {/* ── Landing prompt (no category selected) ── */}
+        {/* ── Landing prompt ── */}
         <AnimatePresence>
           {!selectedCategory && (
             <motion.p
@@ -219,6 +213,8 @@ export default function Projects() {
 // ── CategoryCard ──────────────────────────────────────────────────────────────
 
 function CategoryCard({ cat, isActive, count, onClick }) {
+  const isEnv = !!cat.collage;
+
   return (
     <motion.button
       onClick={onClick}
@@ -226,114 +222,170 @@ function CategoryCard({ cat, isActive, count, onClick }) {
       initial="rest"
       animate="rest"
       aria-pressed={isActive}
-      className={`group relative text-left rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 ${
+      className={`group relative text-left w-full rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 bg-[#0d0905] flex flex-col ${
         isActive
-          ? "ring-2 ring-amber-400/70 shadow-[0_0_40px_rgba(251,191,36,0.12)]"
-          : "ring-1 ring-[rgba(225,220,201,0.1)] hover:ring-[rgba(225,220,201,0.25)]"
+          ? "ring-2 ring-amber-400/60 shadow-[0_0_40px_rgba(251,191,36,0.08)]"
+          : "ring-1 ring-[rgba(225,220,201,0.07)] hover:ring-[rgba(225,220,201,0.18)]"
       }`}
-      style={{ minHeight: "200px" }}
     >
-      {/* Background image */}
-      <motion.div
-        className="absolute inset-0 w-full h-full"
-        variants={{ rest: { scale: 1 }, hover: { scale: 1.05 } }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <img
-          src={cat.bgImage}
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover"
-          loading="eager"
-        />
-      </motion.div>
+      {/* ── Image area — fixed 240 px on both cards ── */}
+      <div className="relative w-full overflow-hidden shrink-0" style={{ height: "240px" }}>
+        {isEnv ? (
+          <EnvCollage images={cat.collage} isActive={isActive} />
+        ) : (
+          <GameStrip images={cat.strip} isActive={isActive} />
+        )}
+      </div>
 
-      {/* Gradient overlay — always dark, deepens on active */}
+      {/* ── Footer — identical height and padding on both cards ── */}
       <div
-        className={`absolute inset-0 transition-opacity duration-300 ${
+        className={`flex items-center justify-between gap-3 px-5 py-[14px] border-t shrink-0 transition-colors duration-300 ${
           isActive
-            ? "opacity-90"
-            : "opacity-85 group-hover:opacity-80"
+            ? "border-[rgba(245,158,11,0.2)] bg-[#160f05]"
+            : "border-[rgba(225,220,201,0.07)] bg-[#0d0905] group-hover:bg-[#120c06]"
         }`}
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(0,0,0,0.88) 0%, rgba(15,10,5,0.70) 55%, rgba(0,0,0,0.60) 100%)",
-        }}
-      />
-
-      {/* Amber left accent bar on active */}
-      <div
-        className={`absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl transition-opacity duration-300 ${
-          isActive ? "opacity-100" : "opacity-0"
-        }`}
-        style={{ background: "linear-gradient(to bottom, #f59e0b, #d97706)" }}
-      />
-
-      {/* Card content */}
-      <div className="relative z-10 p-6 flex flex-col h-full" style={{ minHeight: "200px" }}>
-        {/* Top row: icon + title + count */}
-        <div className="flex items-start justify-between gap-2 mb-2">
-          <div className="flex items-center gap-2.5">
+      >
+        {/* Left: index / title / subtitle */}
+        <div className="flex flex-col gap-[3px] min-w-0">
+          <div className="flex items-center gap-[7px]">
             <span
-              className={`transition-colors duration-200 ${
-                isActive ? "text-amber-400" : "text-[#E1DCC9]/55 group-hover:text-[#E1DCC9]/80"
+              className={`text-[10px] font-mono font-semibold shrink-0 transition-colors duration-200 ${
+                isActive ? "text-amber-400" : "text-[#E1DCC9]/28 group-hover:text-amber-400/55"
               }`}
             >
-              {cat.icon}
+              {cat.index}
             </span>
-            <h3 className="text-lg sm:text-xl font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-tight">
+            <span className="text-[10px] text-[#E1DCC9]/18 font-[Inter] shrink-0">/</span>
+            <h3 className="text-[13px] font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-none truncate">
               {cat.title}
             </h3>
           </div>
-          {/* Project count badge */}
-          <span className="shrink-0 mt-0.5 text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/35 font-[Inter]">
-            {count}
+          <p className="text-[11px] text-[#E1DCC9]/28 font-[Inter] group-hover:text-[#E1DCC9]/48 transition-colors duration-200 truncate pl-[calc(10px+7px+9px)]">
+            {cat.subtitle}
+          </p>
+        </div>
+
+        {/* Right: count badge + arrow */}
+        <div className="flex items-center gap-2 shrink-0">
+          <span
+            className={`text-[9px] font-semibold tracking-[0.1em] uppercase px-2.5 py-[5px] rounded-full border font-[Inter] transition-all duration-200 ${
+              isActive
+                ? "border-amber-400/28 text-amber-400/65 bg-amber-400/5"
+                : "border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/28 group-hover:border-[rgba(225,220,201,0.2)] group-hover:text-[#E1DCC9]/52"
+            }`}
+          >
+            {count} {count === 1 ? "project" : "projects"}
           </span>
-        </div>
 
-        {/* Description */}
-        <p className="text-sm text-[#E1DCC9]/55 font-[Inter] leading-relaxed mb-4">
-          {cat.description}
-        </p>
-
-        {/* Skill tags */}
-        <div className="flex flex-wrap gap-1.5 mt-auto">
-          {cat.skills.map((s) => (
-            <span
-              key={s}
-              className={`text-[11px] px-2.5 py-1 rounded-md border font-[Inter] transition-colors duration-200 ${
-                isActive
-                  ? "border-amber-400/25 text-amber-300/70 bg-amber-400/5"
-                  : "border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/35 group-hover:border-[rgba(225,220,201,0.18)] group-hover:text-[#E1DCC9]/50"
-              }`}
+          <motion.div
+            variants={{ rest: { x: 0 }, hover: { x: 2 } }}
+            transition={{ duration: 0.2 }}
+            className={`w-[30px] h-[30px] flex items-center justify-center rounded-full border shrink-0 transition-all duration-300 ${
+              isActive
+                ? "bg-amber-400/12 border-amber-400/35 text-amber-400"
+                : "bg-black/20 border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/30 group-hover:border-[rgba(225,220,201,0.32)] group-hover:text-[#E1DCC9]/75"
+            }`}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+              aria-hidden="true"
             >
-              {s}
-            </span>
-          ))}
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </motion.div>
         </div>
       </div>
 
-      {/* Arrow — bottom right */}
+      {/* Active amber left accent bar */}
       <div
-        className={`absolute bottom-5 right-5 w-9 h-9 flex items-center justify-center rounded-full border transition-all duration-300 ${
-          isActive
-            ? "bg-amber-400/15 border-amber-400/40 text-amber-400"
-            : "bg-[#000]/40 border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/40 group-hover:border-[rgba(225,220,201,0.35)] group-hover:text-[#E1DCC9]/75"
+        className={`absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl pointer-events-none transition-opacity duration-300 ${
+          isActive ? "opacity-100" : "opacity-0"
         }`}
-      >
-        <motion.span
-          variants={{ rest: { x: 0 }, hover: { x: 2 } }}
-          transition={{ duration: 0.2 }}
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
-            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </motion.span>
-      </div>
+        style={{ background: "linear-gradient(to bottom, #f59e0b80, #d9770660)" }}
+      />
     </motion.button>
+  );
+}
+
+// ── Environment Art: 1 large left + 2 stacked right ──────────────────────────
+// Fills its parent exactly — parent is 240 px tall.
+
+function EnvCollage({ images, isActive }) {
+  const [large, topRight, bottomRight] = images;
+  return (
+    <div className="absolute inset-0 flex gap-[5px] p-[5px] bg-[#0d0905]">
+      {/* Large left — takes ~60 % width */}
+      <div className="relative overflow-hidden rounded-[10px]" style={{ flex: "1.65" }}>
+        <motion.img
+          src={large}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          variants={{ rest: { scale: 1 }, hover: { scale: 1.05 } }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className={`w-full h-full object-cover object-center transition-[filter] duration-300 ${
+            isActive ? "brightness-[0.95]" : "brightness-[0.68] group-hover:brightness-[0.88]"
+          }`}
+        />
+      </div>
+
+      {/* Two stacked right — takes ~40 % width */}
+      <div className="flex flex-col gap-[5px]" style={{ flex: "1" }}>
+        {[topRight, bottomRight].map((src, i) => (
+          <div
+            key={i}
+            className="relative overflow-hidden rounded-[10px]"
+            style={{ flex: 1 }}
+          >
+            <motion.img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              variants={{ rest: { scale: 1 }, hover: { scale: 1.06 } }}
+              transition={{ duration: 0.5, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className={`w-full h-full object-cover object-center transition-[filter] duration-300 ${
+                isActive ? "brightness-[0.90]" : "brightness-[0.60] group-hover:brightness-[0.82]"
+              }`}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Games: 4 equal thumbnails in a horizontal strip ───────────────────────────
+// Fills its parent exactly — parent is 240 px tall.
+
+function GameStrip({ images, isActive }) {
+  return (
+    <div className="absolute inset-0 flex gap-[5px] p-[5px] bg-[#0d0905]">
+      {images.map((src, i) => (
+        <div
+          key={i}
+          className="relative flex-1 overflow-hidden rounded-[10px] min-w-0"
+        >
+          <motion.img
+            src={src}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            variants={{ rest: { scale: 1 }, hover: { scale: 1.06 } }}
+            transition={{ duration: 0.5, delay: i * 0.03, ease: [0.22, 1, 0.36, 1] }}
+            className={`w-full h-full object-cover object-center transition-[filter] duration-300 ${
+              isActive ? "brightness-[0.95]" : "brightness-[0.62] group-hover:brightness-[0.88]"
+            }`}
+          />
+          {/* Thin amber tile border on active */}
+          {isActive && (
+            <div className="absolute inset-0 rounded-[10px] ring-1 ring-amber-400/12 pointer-events-none" />
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 
