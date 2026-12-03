@@ -21,9 +21,9 @@ const CATEGORIES = [
   },
   {
     id: "Game Development",
-    title: "Game Development",
+    title: "Games Created",
     index: "02",
-    subtitle: "Unity · Three.js · Python",
+    subtitle: "",
     // 4 equal thumbnails in a horizontal strip
     strip: [
       "/assets/images/models/ScrapWars.png",

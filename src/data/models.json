@@ -51,43 +51,6 @@
     "model": "",
     "featured": true
   },
-   {
-    "id": "Banyan Tree1",
-    "title": "Banyan Tree",
-    "category": "Props",
-    "software": [
-      "Blender"
-    ],
-    "tags": [
-      "Low Poly",
-      "Game Ready",
-      "PBR"
-    ],
-    "polycount": "1136 tris",
-    "preview": "assets/images/models/BhaniayanPlant/Plant1.webp",
-    "preview2": "assets/images/models/BhaniayanPlant/Plant2.webp",
-    "preview3": "assets/images/models/BhaniayanPlant/Plant3.webp",
-    "model": "",
-    "featured": true
-  },
-  {
-    "id": "Grass1",
-    "title": "Grass",
-    "category": "Props",
-    "software": [
-      "Blender"
-    ],
-    "tags": [
-      "Low Poly",
-      "Game Ready",
-      "PBR"
-    ],
-    "polycount": "200 tris",
-    "preview": "assets/images/models/Grass/Grass.webp",
-    "preview3": "assets/images/models/Grass/Grass3.webp",
-    "model": "",
-    "featured": true
-  },
   {
     "id": "BookSelf1",
     "title": "Medival BookSelf",
@@ -294,6 +257,116 @@
     "featured": true
   },
   {
+    "id": "Dead Tree1",
+    "title": "Dead Tree 1",
+    "category": "Foilage",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "476 tris",
+    "preview2": "assets/images/models/DeadTree2/DeadTree1.webp",
+    "preview": "assets/images/models/DeadTree2/DeadTree2.webp",
+    "model": "",
+    "featured": true
+  },
+ {
+    "id": "Dead Tree2",
+    "title": "Dead Tree 2",
+    "category": "Foilage",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "1128 tris",
+    "preview": "assets/images/models/DeadTree3/DeadTree1.webp",
+    "preview2": "assets/images/models/DeadTree3/DeadTree2.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Dead Tree3",
+    "title": "Dead Tree 3",
+    "category": "Foilage",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "2.9k tris",
+    "preview": "assets/images/models/DeadTree4/DeadTree1.webp",
+    "preview2": "assets/images/models/DeadTree4/DeadTree2.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Dead Tree4",
+    "title": "Dead Tree 4",
+    "category": "Foilage",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "2.2k tris",
+    "preview": "assets/images/models/Deadtree1/DeadTree1.webp",
+    "preview2": "assets/images/models/Deadtree1/DeadTree2.webp",
+    "preview3": "assets/images/models/Deadtree1/DeadTree3.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Grass1",
+    "title": "Grass",
+    "category": "Foilage",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "200 tris",
+    "preview": "assets/images/models/Grass/Grass.webp",
+    "preview3": "assets/images/models/Grass/Grass3.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Banyan Tree1",
+    "title": "Banyan Tree",
+    "category": "Foilage",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "1136 tris",
+    "preview": "assets/images/models/BhaniayanPlant/Plant1.webp",
+    "preview2": "assets/images/models/BhaniayanPlant/Plant2.webp",
+    "preview3": "assets/images/models/BhaniayanPlant/Plant3.webp",
+    "model": "",
+    "featured": true
+  },
+  {
     "id": "Table1",
     "title": "Medival Table",
     "category": "Props",
@@ -363,9 +436,9 @@
     "featured": true
   },
   {
-    "id": "Child",
-    "title": "Child Character",
-    "category": "Human",
+    "id": "Child1",
+    "title": "Child 1",
+    "category": "Charcter",
     "software": [
       "Blender"
     ],
