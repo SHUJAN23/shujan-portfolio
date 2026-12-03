@@ -109,14 +109,25 @@ export default function ProjectDetail() {
               </p>
             </Section>
 
-            {/* B. Gallery */}
-            {project.gallery?.length > 0 && (
+            {/* B. Gallery — skipped when project has a mediaCarousel (unified showcase) */}
+            {project.gallery?.length > 0 && !project.mediaCarousel && (
               <Section title="Screenshots">
                 <Gallery images={project.gallery} title={project.title} />
               </Section>
             )}
 
-            {/* B2. Asset Breakdown — per-project, only when assetBreakdown.assets exists */}
+            {/* B2. Media Carousel — video + screenshots combined, only when mediaCarousel data exists */}
+            {project.mediaCarousel && (
+              <Section title="Gameplay Showcase">
+                <MediaCarousel
+                  videoId={project.mediaCarousel.videoId}
+                  images={project.mediaCarousel.images}
+                  title={project.title}
+                />
+              </Section>
+            )}
+
+            {/* B3. Asset Breakdown — per-project, only when assetBreakdown.assets exists */}
             {project.assetBreakdown?.assets?.length > 0 && (
               <AssetBreakdownSection data={project.assetBreakdown} projectTitle={project.title} />
             )}
@@ -137,8 +148,8 @@ export default function ProjectDetail() {
               </Section>
             )}
 
-            {/* E. Video */}
-            {project.video?.youtubeId && (
+            {/* E. Video — skipped when project uses a mediaCarousel (video is already in carousel) */}
+            {project.video?.youtubeId && !project.mediaCarousel && (
               <Section title="Gameplay Showcase">
                 <YoutubeEmbed youtubeId={project.video.youtubeId} title={project.title} />
               </Section>
@@ -789,6 +800,344 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
             <button
               onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
               aria-label="Close"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-amber-400/30 text-amber-400 hover:text-amber-300 hover:border-amber-400/60 transition-all duration-200 z-10"
+            >
+              <CloseIcon />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+// ── MediaCarousel ─────────────────────────────────────────────────────────────
+// Combines a YouTube video (item 0) + image screenshots into one carousel.
+// Used when project.mediaCarousel exists; reusable by any future project.
+
+function MediaCarousel({ videoId, images, title }) {
+  // Build a flat list of items: [{type:'video'}, {type:'image', src}, ...]
+  const items = [
+    { type: "video", id: "carousel-video" },
+    ...images.map((src, i) => ({ type: "image", id: `carousel-img-${i}`, src })),
+  ];
+  const total = items.length;
+
+  const [current, setCurrent] = useState(0);
+  const directionRef = useRef(0);
+  const [videoActive, setVideoActive] = useState(false); // iframe mounted for video item
+  const [lightboxIndex, setLightboxIndex] = useState(null); // only for image items
+  const touchStartX = useRef(null);
+
+  // When we leave the video slide, reset the iframe so it stops playing
+  const prevCurrent = useRef(current);
+  useEffect(() => {
+    if (prevCurrent.current === 0 && current !== 0) {
+      setVideoActive(false);
+    }
+    prevCurrent.current = current;
+  }, [current]);
+
+  const goTo = useCallback((next, dir) => {
+    directionRef.current = dir;
+    setCurrent(next);
+  }, []);
+
+  const goPrev = useCallback(() => {
+    const next = (current - 1 + total) % total;
+    goTo(next, -1);
+  }, [current, total, goTo]);
+
+  const goNext = useCallback(() => {
+    const next = (current + 1) % total;
+    goTo(next, 1);
+  }, [current, total, goTo]);
+
+  // Keyboard — only when no lightbox open and active item is not the video
+  useEffect(() => {
+    if (lightboxIndex !== null) return;
+    function onKey(e) {
+      if (e.key === "ArrowLeft")  goPrev();
+      if (e.key === "ArrowRight") goNext();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [goPrev, goNext, lightboxIndex]);
+
+  // Scroll lock + keyboard when lightbox open
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const saved = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKey(e) {
+      if (e.key === "Escape") { setLightboxIndex(null); return; }
+      // navigate through images only (skip video at index 0)
+      if (e.key === "ArrowLeft") {
+        setLightboxIndex((i) => { const next = i - 1; return next < 0 ? images.length - 1 : next; });
+      }
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((i) => (i + 1) % images.length);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = saved; };
+  }, [lightboxIndex, images.length]);
+
+  // Touch / swipe
+  const onTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
+  const onTouchEnd   = (e) => {
+    if (touchStartX.current === null) return;
+    const delta = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(delta) > 44) delta > 0 ? goNext() : goPrev();
+    touchStartX.current = null;
+  };
+
+  const slideVariants = {
+    enter:  (dir) => ({ opacity: 0, x: dir >= 0 ?  56 : -56 }),
+    center:          { opacity: 1, x: 0 },
+    exit:   (dir) => ({ opacity: 0, x: dir >= 0 ? -56 :  56 }),
+  };
+
+  const item = items[current];
+  const ytPoster = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+  // For the thumbnail strip, images only (video gets a special play icon tile)
+  const pad = (n) => String(n + 1).padStart(2, "0");
+
+  return (
+    <>
+      <div
+        className="relative bg-[#0d0905] border border-[rgba(225,220,201,0.09)] rounded-2xl overflow-hidden select-none"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        {/* ── Main display area ── */}
+        <div className="relative overflow-hidden" style={{ aspectRatio: "16/9" }}>
+          <AnimatePresence mode="wait" custom={directionRef.current} initial={false}>
+            {item.type === "video" ? (
+              <motion.div
+                key="carousel-video"
+                custom={directionRef.current}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 bg-[#0d0905]"
+              >
+                {videoActive ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
+                    title={`${title} gameplay video`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full border-0"
+                  />
+                ) : (
+                  <button
+                    onClick={() => setVideoActive(true)}
+                    className="group absolute inset-0 w-full h-full"
+                    aria-label={`Play ${title} gameplay video`}
+                  >
+                    <img
+                      src={ytPoster}
+                      alt={`${title} video thumbnail`}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/35 group-hover:bg-black/50 transition-colors flex items-center justify-center">
+                      <span className="w-16 h-16 flex items-center justify-center rounded-full bg-[#E1DCC9]/90 group-hover:bg-white transition-colors shadow-xl">
+                        <PlayIcon color="#000" />
+                      </span>
+                    </div>
+                    {/* Video label */}
+                    <span className="absolute bottom-4 left-4 px-3 py-1 text-[10px] font-semibold tracking-wider uppercase bg-black/70 text-amber-400/80 border border-amber-400/20 rounded-md font-[Inter] backdrop-blur-sm">
+                      Gameplay Video
+                    </span>
+                  </button>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key={item.id}
+                custom={directionRef.current}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 cursor-zoom-in group"
+                onClick={() => setLightboxIndex(current - 1)} // -1 because video is index 0
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === "Enter") setLightboxIndex(current - 1); }}
+                aria-label={`View screenshot ${current} of ${images.length} full size`}
+              >
+                <img
+                  src={item.src}
+                  alt={`${title} screenshot ${current}`}
+                  loading="lazy"
+                  draggable={false}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  onError={(e) => { e.target.style.opacity = "0"; }}
+                />
+                {/* Hover zoom hint */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/18 transition-colors flex items-center justify-center pointer-events-none">
+                  <span className="opacity-0 group-hover:opacity-100 transition-opacity w-9 h-9 flex items-center justify-center rounded-full bg-black/60 border border-amber-400/30 text-amber-400">
+                    <ExpandIcon />
+                  </span>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Counter — top right */}
+          <span className="absolute top-3 right-3 px-3 py-1 text-[11px] font-mono text-[#E1DCC9]/55 bg-[#000]/70 border border-[rgba(225,220,201,0.1)] rounded-full backdrop-blur-sm tabular-nums z-10 pointer-events-none">
+            {current + 1} / {total}
+          </span>
+        </div>
+
+        {/* ── Prev arrow ── */}
+        <button
+          onClick={goPrev}
+          aria-label="Previous item"
+          className="absolute left-3 top-[calc(50%-32px)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0905]/85 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        {/* ── Next arrow ── */}
+        <button
+          onClick={goNext}
+          aria-label="Next item"
+          className="absolute right-3 top-[calc(50%-32px)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0905]/85 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      {/* ── Thumbnail strip ── */}
+      <div
+        className="flex gap-2 overflow-x-auto pb-1"
+        style={{ scrollbarWidth: "none" }}
+        role="tablist"
+        aria-label="Carousel navigation"
+      >
+        {items.map((it, i) => (
+          <button
+            key={it.id}
+            role="tab"
+            aria-selected={i === current}
+            aria-label={it.type === "video" ? "Gameplay video" : `Screenshot ${i}`}
+            onClick={() => goTo(i, i > current ? 1 : -1)}
+            className={`relative flex-shrink-0 rounded-xl overflow-hidden transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 ${
+              i === current
+                ? "ring-2 ring-amber-400/70 opacity-100"
+                : "ring-1 ring-[rgba(225,220,201,0.08)] opacity-45 hover:opacity-75 hover:ring-[rgba(225,220,201,0.2)]"
+            }`}
+            style={{ width: "80px", height: "52px", flexShrink: 0 }}
+          >
+            {it.type === "video" ? (
+              <>
+                <img src={ytPoster} alt="Video thumbnail" className="w-full h-full object-cover bg-[#0d0905]" />
+                {/* Play icon overlay on video thumb */}
+                <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                  <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#E1DCC9]/80">
+                    <PlayIcon color="#000" />
+                  </span>
+                </div>
+              </>
+            ) : (
+              <img src={it.src} alt={`Screenshot ${i}`} loading="lazy" className="w-full h-full object-cover bg-[#0d0905]" />
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* ── Dot pagination ── */}
+      <div className="flex items-center justify-center gap-2" role="tablist" aria-label="Carousel position">
+        {items.map((_, i) => (
+          <button
+            key={i}
+            role="tab"
+            aria-selected={i === current}
+            aria-label={`Item ${i + 1}`}
+            onClick={() => goTo(i, i > current ? 1 : -1)}
+            className={`rounded-full transition-all duration-200 ${
+              i === current
+                ? "w-6 h-1.5 bg-amber-400/80"
+                : "w-1.5 h-1.5 bg-[rgba(225,220,201,0.2)] hover:bg-[rgba(225,220,201,0.45)]"
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* ── Image lightbox (images only, video excluded) ── */}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <motion.div
+            key="mc-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/94 backdrop-blur-md"
+            onClick={() => setLightboxIndex(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${title} screenshot full view`}
+          >
+            <div
+              className="relative flex items-center justify-center w-full h-full px-14 sm:px-20"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={"lb-" + lightboxIndex}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
+                  src={images[lightboxIndex]}
+                  alt={`${title} screenshot ${lightboxIndex + 1}`}
+                  draggable={false}
+                  className="max-w-full max-h-[84vh] object-contain rounded-xl select-none"
+                />
+              </AnimatePresence>
+
+              {/* Counter */}
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-black/70 border border-[rgba(225,220,201,0.12)] backdrop-blur-sm">
+                <span className="text-[11px] font-mono text-[#E1DCC9]/50 tabular-nums">
+                  {pad(lightboxIndex)} / {pad(images.length - 1)}
+                </span>
+              </div>
+            </div>
+
+            {/* Prev */}
+            {images.length > 1 && (
+              <button
+                onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => i <= 0 ? images.length - 1 : i - 1); }}
+                aria-label="Previous screenshot"
+                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+            )}
+
+            {/* Next */}
+            {images.length > 1 && (
+              <button
+                onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i + 1) % images.length); }}
+                aria-label="Next screenshot"
+                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            )}
+
+            {/* Close */}
+            <button
+              onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
+              aria-label="Close lightbox"
               className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-amber-400/30 text-amber-400 hover:text-amber-300 hover:border-amber-400/60 transition-all duration-200 z-10"
             >
               <CloseIcon />
