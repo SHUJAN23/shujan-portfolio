@@ -52,6 +52,63 @@
     "featured": true
   },
   {
+    "id": "Pilory_Stock1",
+    "title": "Medival Pilory_Stock",
+    "category": "Props",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "16.884k tris",
+    "preview": "assets/images/models/Medieval_Pillory_Stocks/Stock1.webp",
+    "preview2": "assets/images/models/Medieval_Pillory_Stocks/Stock2.webp",
+    "preview3": "assets/images/models/Medieval_Pillory_Stocks/Stock3.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Restraint_Cross1",
+    "title": "Medieval_Restraint_Cross",
+    "category": "Props",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "2664 tris",
+    "preview": "assets/images/models/Medieval_Restraint_Cross/Stock1.webp",
+    "preview2": "assets/images/models/Medieval_Restraint_Cross/Stock2.webp",
+    "preview3": "assets/images/models/Medieval_Restraint_Cross/Stock3.webp",
+    "preview4": "assets/images/models/Medieval_Restraint_Cross/Stock4.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Banner1",
+    "title": "Banner Large",
+    "category": "Props",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "6464k tris",
+    "preview": "assets/images/models/CloathLarge/Cloath1.webp",
+    "preview2": "assets/images/models/CloathLarge/Cloath2.webp",
+    "model": "",
+    "featured": true
+  },
+  {
     "id": "BookSelf1",
     "title": "Medival BookSelf",
     "category": "Props",
