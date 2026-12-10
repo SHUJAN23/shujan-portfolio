@@ -91,7 +91,7 @@ export default function Resume() {
           >
             <Button
               as="a"
-              href="/assets/SHUJAN_TR.pdf"
+              href="/assets/SHUJAN_D_M.pdf"
               variant="outline"
               size="md"
               external

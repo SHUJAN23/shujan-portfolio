@@ -83,7 +83,7 @@ export default function Navbar() {
           <div className="hidden md:block">
             <Button
               as="a"
-              href="/assets/SHUJAN_TR.pdf"
+              href="/assets/SHUJAN_D_M.pdf"
               variant="outline"
               size="sm"
               external
@@ -174,7 +174,7 @@ export default function Navbar() {
                 >
                   <Button
                     as="a"
-                    href="/assets/SHUJAN_TR.pdf"
+                    href="/assets/SHUJAN_D_M.pdf"
                     variant="primary"
                     size="md"
                     external
