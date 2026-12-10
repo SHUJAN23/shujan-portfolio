@@ -29,7 +29,6 @@ import {
   Float,
   Sparkles,
   useFBX,
-  OrbitControls,
 } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -64,9 +63,7 @@ export default function HeroScene() {
       aria-hidden="true"
       className="w-full h-full"
     >
-      {/* TEMP: scroll to zoom — remove OrbitControls when framing is set */}
-      <OrbitControls enableRotate={false} enablePan={false} enableZoom={true}
-        zoomSpeed={0.8} minDistance={0.1} maxDistance={99999} />
+      {/* Zoom controls removed — scroll wheel no longer zooms */}
 
       {/*
        * ── THREE-POINT STUDIO LIGHTING ──────────────────────────────────
