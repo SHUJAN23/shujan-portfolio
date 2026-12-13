@@ -65,7 +65,7 @@ export default function ModelScene({ modelUrl }) {
         opacity={0.35}
         scale={6}
         blur={2.5}
-        color="#000000"
+        color="#191919"
       />
 
       {/* Orbit controls */}

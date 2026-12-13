@@ -6,18 +6,26 @@
  * ═══════════════════════════════════════════════════════════════════════════
  *
  *  MODEL_TARGET_SIZE   Desired longest-axis size in world units after scaling.
- *                      Increase → bigger.  Decrease → smaller.  Default: 3
  *
  *  CAMERA_Z            Camera distance from origin along +Z.
- *                      Increase → farther back (more visible).  Default: 7
  *
- *  CAMERA_FOV          Field of view in degrees.  Default: 42
+ *  CAMERA_FOV          Field of view in degrees.
  *
- *  AUTO_ROT_SPEED      Y-axis rotation rad/s.  0 = stationary.  Default: 0
+ *  AUTO_ROT_SPEED      Y-axis rotation rad/s.  Negative = clockwise.
  *
- *  MAX_ROT_Y / _X      Mouse-hover tilt limits in degrees.
+ *  INITIAL_ROT_Y       Starting Y rotation in degrees.
+ *                      -90 = front face of the FBX facing the camera.
+ *
+ *  MAX_ROT_Y / _X      Mouse-hover tilt limits.
  *
  *  LERP_SPEED          Mouse tilt smoothing (lower = smoother).
+ *
+ *  ── LIGHTING ──
+ *  ambientLight        Shadow floor — lower = more dramatic depth.
+ *  keyLight            Main warm directional source (golden-hour from left).
+ *  fillLight           Cool-blue fill on the shadow side — prevents pure black.
+ *  rimLight            Warm backlight — separates model from background.
+ *  toneMappingExposure Controls overall brightness after ACES tone map.
  * ═══════════════════════════════════════════════════════════════════════════
  */
 
@@ -25,7 +33,6 @@ import { useRef, useMemo, useEffect, useState, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   MeshDistortMaterial,
-  Environment,
   Float,
   Sparkles,
   useFBX,
@@ -33,20 +40,37 @@ import {
 import * as THREE from "three";
 
 // ── Tune ──────────────────────────────────────────────────────────────────────
-const MODEL_TARGET_SIZE = 4;      // world-unit longest axis
-const CAMERA_Z          = 7;      // initial camera Z
-const CAMERA_Y          = 0;      // camera height offset
-const CAMERA_FOV        = 42;     // field of view
+const MODEL_TARGET_SIZE = 4.5;    // ↑ from 4 — slightly larger, still fully visible
+const CAMERA_Z          = 7;
+const CAMERA_Y          = 0;
+const CAMERA_FOV        = 42;
 
-const AUTO_ROT_SPEED = -0.3;
-/** Initial Y rotation of the model in degrees. 0 = front face. 180 = back face. */
-const INITIAL_ROT_Y  = THREE.MathUtils.degToRad(-90);  // ← change this degree value
+const AUTO_ROT_SPEED = -0.15;     // ↓ from -0.3 — slower, more cinematic
+const INITIAL_ROT_Y  = THREE.MathUtils.degToRad(-90);
 const MAX_ROT_Y      = THREE.MathUtils.degToRad(10);
 const MAX_ROT_X      = THREE.MathUtils.degToRad(5);
 const LERP_SPEED     = 0.04;
 
+// ── Cinematic golden-hour lighting values ─────────────────────────────────────
+// Change these without touching any component logic.
+const AMBIENT_INTENSITY    = 0.25;
+
+const KEY_POSITION         = [-5, 3, 4];   // warm golden side-light from left
+const KEY_INTENSITY        = 2.8;
+const KEY_COLOR            = "#FFD0A0";
+
+const FILL_POSITION        = [4, 2, 3];    // cool blue-white fill on shadow side
+const FILL_INTENSITY       = 0.45;
+const FILL_COLOR           = "#C8D8FF";
+
+const RIM_POSITION         = [2, 3, -5];   // warm back-light rim
+const RIM_INTENSITY        = 1.8;
+const RIM_COLOR            = "#FFBA70";
+
+const TONE_MAPPING_EXPOSURE = 1.1;
+
 const mouse    = { x: 0, y: 0 };
-const FBX_PATH = "/assets/images/models/HeroModel/RocksName.fbx";
+const FBX_PATH = "/assets/models/HeroModel/RocksName.fbx";
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  HeroScene
@@ -56,103 +80,69 @@ export default function HeroScene() {
   return (
     <Canvas
       camera={{ fov: CAMERA_FOV, near: 0.001, far: 100000, position: [0, CAMERA_Y, CAMERA_Z] }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance",
-           toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.0 }}
+      gl={{
+        antialias:          true,
+        alpha:              true,          // transparent — blends into page bg
+        powerPreference:    "high-performance",
+        toneMapping:        THREE.ACESFilmicToneMapping,
+        toneMappingExposure: TONE_MAPPING_EXPOSURE,
+      }}
+      shadows                              // enable shadow maps
       dpr={[1, 1.5]}
       frameloop="always"
       aria-hidden="true"
       className="w-full h-full"
     >
-      {/* Zoom controls removed — scroll wheel no longer zooms */}
+      {/* ── Cinematic golden-hour lighting ── */}
 
-      {/*
-       * ── THREE-POINT STUDIO LIGHTING ──────────────────────────────────
-       *
-       * To make the model BRIGHTER:  increase ambientLight intensity, or
-       *                               increase keyLight intensity.
-       * To make the model DARKER:    decrease ambientLight intensity first,
-       *                               then reduce keyLight.
-       * To add more depth/shadow:    lower ambientLight (0.2–0.3).
-       * To warm up the tone:         change keyLight color toward "#ffe8c8".
-       * To cool it down:             change keyLight color toward "#c8d8ff".
-       *
-       * Ambient  — base fill, controls how dark the shadows are.
-       * Key      — main light source, defines shape and highlights.
-       * Fill     — softens shadows on the unlit side.
-       * Rim      — separates the model from the dark background.
-       */}
+      {/* Ambient — sets the shadow floor; keep low for depth */}
+      <ambientLight intensity={AMBIENT_INTENSITY} />
 
-      {/* Ambient — shadow floor. Lower = more dramatic shadows. */}
-      <ambientLight intensity={0.4} />
-
-      {/* Key light — main directional source, slightly warm */}
+      {/* Key light — main warm directional from left, casts shadows */}
       <directionalLight
-        position={[3, 5, 6]}
-        intensity={1.0}
-        color="#f5efe8"
+        position={KEY_POSITION}
+        intensity={KEY_INTENSITY}
+        color={KEY_COLOR}
+        castShadow
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-camera-near={0.5}
+        shadow-camera-far={30}
+        shadow-camera-left={-6}
+        shadow-camera-right={6}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
+        shadow-bias={-0.001}
       />
 
-      {/* Fill light — softens the shadow side */}
+      {/* Fill light — cool blue-white, no shadows (performance) */}
       <directionalLight
-        position={[-4, 2, 3]}
-        intensity={0.3}
-        color="#ffffff"
+        position={FILL_POSITION}
+        intensity={FILL_INTENSITY}
+        color={FILL_COLOR}
+        castShadow={false}
       />
 
-      {/* Rim light — back edge highlight to lift model from background */}
+      {/* Rim light — warm back edge highlight */}
       <directionalLight
-        position={[0, 3, -5]}
-        intensity={0.5}
-        color="#ffffff"
+        position={RIM_POSITION}
+        intensity={RIM_INTENSITY}
+        color={RIM_COLOR}
+        castShadow={false}
       />
-
-      {/* SweepLight disabled — re-enable by removing the comment below */}
-      {/* <SweepLight /> */}
-
-      {/* Environment disabled — re-enable by removing the comment below */}
-      {/* <Environment preset="studio" /> */}
 
       <Suspense fallback={<FallbackModelGroup />}>
         <FBXHero />
       </Suspense>
 
-      <Sparkles count={30} scale={3} size={0.5} speed={0.2} opacity={0.2} color="#c8a96e" />
+      {/* Subtle sparkles — warm amber tone matches the lighting */}
+      <Sparkles count={25} scale={3.5} size={0.4} speed={0.15} opacity={0.18} color="#c8a96e" />
     </Canvas>
   );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  SweepLight
-// ═══════════════════════════════════════════════════════════════════════════
-
-function SweepLight() {
-  const ref  = useRef();
-  const tRef = useRef();
-  const time = useRef(0);
-  useEffect(() => {
-    if (ref.current && tRef.current) {
-      ref.current.target = tRef.current;
-      ref.current.target.updateMatrixWorld();
-    }
-  }, []);
-  useFrame((_, delta) => {
-    if (!ref.current) return;
-    time.current += delta * 0.3;
-    const a = Math.sin(time.current) * Math.PI * 0.85;
-    ref.current.position.set(Math.sin(a) * 5, 3, Math.cos(a) * 2 + 5);
-  });
-  return (
-    <>
-      <directionalLight ref={ref} intensity={2.0} color="#ffd580" castShadow={false} />
-      <mesh ref={tRef} position={[0, 0, 0]} visible={false}>
-        <sphereGeometry args={[0.01]} /><meshBasicMaterial />
-      </mesh>
-    </>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-//  FBXHero — two-pass: render at scale 0 → measure → apply correct scale
+//  FBXHero
 // ═══════════════════════════════════════════════════════════════════════════
 
 function FBXHero() {
@@ -162,15 +152,19 @@ function FBXHero() {
   const autoY            = useRef(0);
   const [ready, setReady] = useState(false);
 
-  // Pass 1 — render the fbx at scale 0 (invisible) so Three.js builds the
-  // scene graph. Then useEffect fires with valid world matrices.
   useEffect(() => {
     const group = groupRef.current;
     if (!group || ready) return;
 
-    // Upgrade materials to MeshStandardMaterial so they respond to all lights
+    // Upgrade materials — preserve original FBX color/map, respond to lights.
+    // Do NOT use metallic/emissive overrides — keep rock surface appearance.
     group.traverse((child) => {
       if (!child.isMesh) return;
+
+      // Enable shadow casting/receiving on every mesh
+      child.castShadow    = true;
+      child.receiveShadow = true;
+
       const mats = Array.isArray(child.material) ? child.material : [child.material];
       const replaced = mats.map((m) => {
         if (!m) return m;
@@ -178,16 +172,16 @@ function FBXHero() {
           color:           m.color     ? m.color.clone() : new THREE.Color(0xc8a060),
           map:             m.map       ?? null,
           normalMap:       m.normalMap ?? null,
-          roughness:       m.roughness ?? 0.6,
-          metalness:       m.metalness ?? 0.1,
+          roughness:       m.roughness != null ? m.roughness : 0.65,
+          metalness:       0.0,          // rock — no metalness
           side:            THREE.DoubleSide,
-          envMapIntensity: 0.4,
+          envMapIntensity: 0.0,          // no HDRI env, lighting-only
         });
       });
       child.material = Array.isArray(child.material) ? replaced : replaced[0];
     });
 
-    // Measure world bounding box now that the object is in the scene
+    // Measure and centre
     group.scale.set(1, 1, 1);
     group.updateWorldMatrix(true, true);
 
@@ -198,28 +192,17 @@ function FBXHero() {
     box.getCenter(center);
     const maxDim = Math.max(size.x, size.y, size.z);
 
-    console.log("[FBXHero] rawSize:", size.toArray().map(v => v.toFixed(1)).join(", "),
-                "| maxDim:", maxDim.toFixed(1));
+    if (maxDim === 0) { group.scale.setScalar(1); setReady(true); return; }
 
-    if (maxDim === 0) {
-      console.warn("[FBXHero] bounding box is zero — check FBX export");
-      group.scale.setScalar(1);
-      setReady(true);
-      return;
-    }
-
-    // Pass 2 — apply correct scale and centre
     const s = MODEL_TARGET_SIZE / maxDim;
     group.scale.setScalar(s);
     group.updateWorldMatrix(true, true);
 
-    // Re-measure to find scaled centre
     const box2    = new THREE.Box3().setFromObject(group);
     const center2 = new THREE.Vector3();
     box2.getCenter(center2);
-    group.position.sub(center2);   // shift so centre is at world origin
+    group.position.sub(center2);
 
-    console.log("[FBXHero] scale:", s.toFixed(5), "| centre offset:", center2.toArray().map(v => v.toFixed(3)).join(", "));
     setReady(true);
   }, [fbx]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -255,7 +238,6 @@ function FBXHero() {
   });
 
   return (
-    // Start invisible (scale 0) until useEffect measures and corrects the scale
     <Float speed={0.9} floatIntensity={0.4} floatingRange={[-0.08, 0.08]}>
       <group ref={groupRef} scale={[0, 0, 0]}>
         <primitive object={fbx} dispose={null} />
@@ -314,14 +296,14 @@ function FallbackModelGroup() {
   return (
     <group ref={groupRef}>
       <Float speed={1.4} rotationIntensity={0.6} floatIntensity={0.8} floatingRange={[-0.12, 0.12]}>
-        <mesh>
+        <mesh castShadow receiveShadow>
           <icosahedronGeometry args={[1.1, 1]} />
-          <MeshDistortMaterial color="#412D15" emissive="#1F150C" emissiveIntensity={0.4}
-            metalness={0.9} roughness={0.2} distort={0.25} speed={1.8} envMapIntensity={1.2} />
+          <MeshDistortMaterial color="#D6D4CD" emissive="#E8E7E1" emissiveIntensity={0.1}
+            metalness={0.0} roughness={0.7} distort={0.25} speed={1.8} envMapIntensity={0} />
         </mesh>
       </Float>
       <lineSegments ref={wireRef} geometry={wireGeo}>
-        <lineBasicMaterial color="#E1DCC9" transparent opacity={0.06} depthWrite={false} />
+        <lineBasicMaterial color="#D6D4CD" transparent opacity={0.3} depthWrite={false} />
       </lineSegments>
     </group>
   );

@@ -12,12 +12,7 @@ const CATEGORIES = [
     title: "Environment Art",
     index: "01",
     subtitle: "Landscapes · Architecture · Foliage",
-    // 3-image collage: one large left + two stacked right
-    collage: [
-      "/assets/images/Projects/Ruins1/Shot1.png",
-      "/assets/images/Projects/Shattered Peaks/Shot1.png",
-      "/assets/images/Projects/Lake-Landscape/Shot1.png",
-    ],
+    // collage images are derived dynamically from projectsData thumbnails — see EnvCollage
   },
   {
     id: "Game Development",
@@ -81,15 +76,15 @@ export default function Projects() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="pt-12 pb-10 border-b border-[rgba(225,220,201,0.07)]"
+          className="pt-12 pb-10 border-b border-[rgba(23,23,23,0.08)]"
         >
-          <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#E1DCC9]/35 font-[Inter]">
+          <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#686868] font-[Inter]">
             Projects
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#E1DCC9] font-[Space_Grotesk] mt-2 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-bold text-[#171717] font-[Space_Grotesk] mt-2 leading-tight">
             Projects &amp; Creative Work
           </h1>
-          <p className="text-base text-[#E1DCC9]/50 font-[Inter] mt-3 max-w-[52ch] leading-[1.75]">
+          <p className="text-base text-[#686868] font-[Inter] mt-3 max-w-[52ch] leading-[1.75]">
             A collection of my environment art, 3D assets and game development work.
           </p>
         </motion.div>
@@ -129,15 +124,15 @@ export default function Projects() {
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               {/* Section header row */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[rgba(225,220,201,0.07)]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[rgba(23,23,23,0.08)]">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-amber-400/70">
                     {CATEGORIES.find((c) => c.id === selectedCategory)?.index}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#E1DCC9] font-[Space_Grotesk]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#171717] font-[Space_Grotesk]">
                     {CATEGORIES.find((c) => c.id === selectedCategory)?.title ?? selectedCategory}
                   </h2>
-                  <span className="text-sm text-[#E1DCC9]/30 font-[Inter]">
+                  <span className="text-sm text-[#686868] font-[Inter]">
                     {filtered.length} {filtered.length === 1 ? "project" : "projects"}
                   </span>
                 </div>
@@ -146,7 +141,7 @@ export default function Projects() {
                   {otherCategory && (
                     <button
                       onClick={() => setSelectedCategory(otherCategory.id)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium font-[Inter] border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/50 hover:border-[rgba(225,220,201,0.35)] hover:text-[#E1DCC9] transition-all duration-200 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium font-[Inter] border border-[rgba(23,23,23,0.15)] text-[#686868] hover:border-[rgba(23,23,23,0.35)] hover:text-[#171717] transition-all duration-200 cursor-pointer"
                     >
                       View {otherCategory.title}
                       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
@@ -159,7 +154,7 @@ export default function Projects() {
                   )}
                   <button
                     onClick={() => setSelectedCategory(null)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium font-[Inter] text-[#E1DCC9]/30 hover:text-[#E1DCC9]/60 transition-colors duration-200 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium font-[Inter] text-[#686868] hover:text-[#171717] transition-colors duration-200 cursor-pointer"
                     aria-label="Deselect category"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
@@ -198,7 +193,7 @@ export default function Projects() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3, delay: 0.25 }}
-              className="text-center text-sm text-[#E1DCC9]/20 font-[Inter] pb-10 mt-2"
+              className="text-center text-sm text-[#686868] font-[Inter] pb-10 mt-2"
             >
               Select a category above to explore projects.
             </motion.p>
@@ -213,7 +208,16 @@ export default function Projects() {
 // ── CategoryCard ──────────────────────────────────────────────────────────────
 
 function CategoryCard({ cat, isActive, count, onClick }) {
-  const isEnv = !!cat.collage;
+  const isEnv = cat.id === "Environment Art";
+
+  // Dynamically pull the first 3 Environment Art project thumbnails.
+  // This always reflects the actual project data — no hardcoded paths.
+  const envThumbnails = useMemo(() => {
+    return projectsData
+      .filter((p) => p.category === "Environment Art" && p.thumbnail)
+      .slice(0, 3)
+      .map((p) => p.thumbnail);
+  }, []);
 
   return (
     <motion.button
@@ -222,16 +226,16 @@ function CategoryCard({ cat, isActive, count, onClick }) {
       initial="rest"
       animate="rest"
       aria-pressed={isActive}
-      className={`group relative text-left w-full rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 bg-[#0d0905] flex flex-col ${
+      className={`group relative text-left w-full rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#B58B42]/60 bg-[#E8E7E1] flex flex-col ${
         isActive
-          ? "ring-2 ring-amber-400/60 shadow-[0_0_40px_rgba(251,191,36,0.08)]"
-          : "ring-1 ring-[rgba(225,220,201,0.07)] hover:ring-[rgba(225,220,201,0.18)]"
+          ? "ring-2 ring-[#B58B42]/60 shadow-[0_0_40px_rgba(181,139,66,0.1)]"
+          : "ring-1 ring-[rgba(23,23,23,0.1)] hover:ring-[rgba(23,23,23,0.22)]"
       }`}
     >
       {/* ── Image area — fixed 240 px on both cards ── */}
       <div className="relative w-full overflow-hidden shrink-0" style={{ height: "240px" }}>
         {isEnv ? (
-          <EnvCollage images={cat.collage} isActive={isActive} />
+          <EnvCollage images={envThumbnails} isActive={isActive} />
         ) : (
           <GameStrip images={cat.strip} isActive={isActive} />
         )}
@@ -241,8 +245,8 @@ function CategoryCard({ cat, isActive, count, onClick }) {
       <div
         className={`flex items-center justify-between gap-3 px-5 py-[14px] border-t shrink-0 transition-colors duration-300 ${
           isActive
-            ? "border-[rgba(245,158,11,0.2)] bg-[#160f05]"
-            : "border-[rgba(225,220,201,0.07)] bg-[#0d0905] group-hover:bg-[#120c06]"
+            ? "border-[rgba(181,139,66,0.2)] bg-[#F2F1EC]"
+            : "border-[rgba(23,23,23,0.08)] bg-[#E8E7E1] group-hover:bg-[#F2F1EC]"
         }`}
       >
         {/* Left: index / title / subtitle */}
@@ -250,17 +254,17 @@ function CategoryCard({ cat, isActive, count, onClick }) {
           <div className="flex items-center gap-[7px]">
             <span
               className={`text-[10px] font-mono font-semibold shrink-0 transition-colors duration-200 ${
-                isActive ? "text-amber-400" : "text-[#E1DCC9]/28 group-hover:text-amber-400/55"
+                isActive ? "text-[#B58B42]" : "text-[#686868] group-hover:text-[#B58B42]/70"
               }`}
             >
               {cat.index}
             </span>
-            <span className="text-[10px] text-[#E1DCC9]/18 font-[Inter] shrink-0">/</span>
-            <h3 className="text-[13px] font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-none truncate">
+            <span className="text-[10px] text-[#686868] font-[Inter] shrink-0">/</span>
+            <h3 className="text-[13px] font-bold text-[#171717] font-[Space_Grotesk] leading-none truncate">
               {cat.title}
             </h3>
           </div>
-          <p className="text-[11px] text-[#E1DCC9]/28 font-[Inter] group-hover:text-[#E1DCC9]/48 transition-colors duration-200 truncate pl-[calc(10px+7px+9px)]">
+          <p className="text-[11px] text-[#686868] font-[Inter] group-hover:text-[#171717] transition-colors duration-200 truncate pl-[calc(10px+7px+9px)]">
             {cat.subtitle}
           </p>
         </div>
@@ -270,8 +274,8 @@ function CategoryCard({ cat, isActive, count, onClick }) {
           <span
             className={`text-[9px] font-semibold tracking-[0.1em] uppercase px-2.5 py-[5px] rounded-full border font-[Inter] transition-all duration-200 ${
               isActive
-                ? "border-amber-400/28 text-amber-400/65 bg-amber-400/5"
-                : "border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/28 group-hover:border-[rgba(225,220,201,0.2)] group-hover:text-[#E1DCC9]/52"
+                ? "border-[#B58B42]/28 text-[#B58B42] bg-[#B58B42]/5"
+                : "border-[rgba(23,23,23,0.1)] text-[#686868] group-hover:border-[rgba(23,23,23,0.2)] group-hover:text-[#171717]"
             }`}
           >
             {count} {count === 1 ? "project" : "projects"}
@@ -282,8 +286,8 @@ function CategoryCard({ cat, isActive, count, onClick }) {
             transition={{ duration: 0.2 }}
             className={`w-[30px] h-[30px] flex items-center justify-center rounded-full border shrink-0 transition-all duration-300 ${
               isActive
-                ? "bg-amber-400/12 border-amber-400/35 text-amber-400"
-                : "bg-black/20 border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/30 group-hover:border-[rgba(225,220,201,0.32)] group-hover:text-[#E1DCC9]/75"
+                ? "bg-[#B58B42]/12 border-[#B58B42]/35 text-[#B58B42]"
+                : "bg-[rgba(23,23,23,0.04)] border-[rgba(23,23,23,0.1)] text-[#686868] group-hover:border-[rgba(23,23,23,0.32)] group-hover:text-[#171717]"
             }`}
           >
             <svg
@@ -303,7 +307,7 @@ function CategoryCard({ cat, isActive, count, onClick }) {
         className={`absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl pointer-events-none transition-opacity duration-300 ${
           isActive ? "opacity-100" : "opacity-0"
         }`}
-        style={{ background: "linear-gradient(to bottom, #f59e0b80, #d9770660)" }}
+        style={{ background: "linear-gradient(to bottom, #B58B4280, #96722060)" }}
       />
     </motion.button>
   );
@@ -311,13 +315,16 @@ function CategoryCard({ cat, isActive, count, onClick }) {
 
 // ── Environment Art: 1 large left + 2 stacked right ──────────────────────────
 // Fills its parent exactly — parent is 240 px tall.
+// Images have sharp edges; the outer card's overflow:hidden + border-radius
+// clips the corners into a unified mosaic composition.
 
 function EnvCollage({ images, isActive }) {
   const [large, topRight, bottomRight] = images;
+  if (!large) return <div className="absolute inset-0 bg-[#E8E7E1]" />;
   return (
-    <div className="absolute inset-0 flex gap-[5px] p-[5px] bg-[#0d0905]">
-      {/* Large left — takes ~60 % width */}
-      <div className="relative overflow-hidden rounded-[10px]" style={{ flex: "1.65" }}>
+    <div className="absolute inset-0 flex gap-[3px] bg-[#E8E7E1]">
+      {/* Large left — takes ~60 % width, no padding, no rounded corners */}
+      <div className="relative overflow-hidden" style={{ flex: "1.65" }}>
         <motion.img
           src={large}
           alt=""
@@ -326,19 +333,15 @@ function EnvCollage({ images, isActive }) {
           variants={{ rest: { scale: 1 }, hover: { scale: 1.05 } }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className={`w-full h-full object-cover object-center transition-[filter] duration-300 ${
-            isActive ? "brightness-[0.95]" : "brightness-[0.68] group-hover:brightness-[0.88]"
+            isActive ? "brightness-[0.95]" : "brightness-[0.72] group-hover:brightness-[0.90]"
           }`}
         />
       </div>
 
-      {/* Two stacked right — takes ~40 % width */}
-      <div className="flex flex-col gap-[5px]" style={{ flex: "1" }}>
-        {[topRight, bottomRight].map((src, i) => (
-          <div
-            key={i}
-            className="relative overflow-hidden rounded-[10px]"
-            style={{ flex: 1 }}
-          >
+      {/* Two stacked right — takes ~40 % width, no rounded corners */}
+      <div className="flex flex-col gap-[3px]" style={{ flex: "1" }}>
+        {[topRight, bottomRight].filter(Boolean).map((src, i) => (
+          <div key={i} className="relative overflow-hidden" style={{ flex: 1 }}>
             <motion.img
               src={src}
               alt=""
@@ -347,7 +350,7 @@ function EnvCollage({ images, isActive }) {
               variants={{ rest: { scale: 1 }, hover: { scale: 1.06 } }}
               transition={{ duration: 0.5, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
               className={`w-full h-full object-cover object-center transition-[filter] duration-300 ${
-                isActive ? "brightness-[0.90]" : "brightness-[0.60] group-hover:brightness-[0.82]"
+                isActive ? "brightness-[0.90]" : "brightness-[0.68] group-hover:brightness-[0.86]"
               }`}
             />
           </div>
@@ -359,15 +362,13 @@ function EnvCollage({ images, isActive }) {
 
 // ── Games: 4 equal thumbnails in a horizontal strip ───────────────────────────
 // Fills its parent exactly — parent is 240 px tall.
+// No padding, no rounded corners on individual images.
 
 function GameStrip({ images, isActive }) {
   return (
-    <div className="absolute inset-0 flex gap-[5px] p-[5px] bg-[#0d0905]">
+    <div className="absolute inset-0 flex gap-[3px] bg-[#E8E7E1]">
       {images.map((src, i) => (
-        <div
-          key={i}
-          className="relative flex-1 overflow-hidden rounded-[10px] min-w-0"
-        >
+        <div key={i} className="relative flex-1 overflow-hidden min-w-0">
           <motion.img
             src={src}
             alt=""
@@ -376,13 +377,9 @@ function GameStrip({ images, isActive }) {
             variants={{ rest: { scale: 1 }, hover: { scale: 1.06 } }}
             transition={{ duration: 0.5, delay: i * 0.03, ease: [0.22, 1, 0.36, 1] }}
             className={`w-full h-full object-cover object-center transition-[filter] duration-300 ${
-              isActive ? "brightness-[0.95]" : "brightness-[0.62] group-hover:brightness-[0.88]"
+              isActive ? "brightness-[0.95]" : "brightness-[0.68] group-hover:brightness-[0.90]"
             }`}
           />
-          {/* Thin amber tile border on active */}
-          {isActive && (
-            <div className="absolute inset-0 rounded-[10px] ring-1 ring-amber-400/12 pointer-events-none" />
-          )}
         </div>
       ))}
     </div>
@@ -402,10 +399,10 @@ function ProjectCard({ project, index }) {
       <Link
         to={`/games/${project.id}`}
         aria-label={`View ${project.title} project`}
-        className="group block bg-[#1F150C] border border-[rgba(225,220,201,0.1)] rounded-2xl overflow-hidden hover:border-[rgba(225,220,201,0.28)] hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-all duration-300"
+        className="group block bg-[#E8E7E1] border border-[rgba(23,23,23,0.1)] rounded-2xl overflow-hidden hover:border-[rgba(23,23,23,0.22)] hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.12)] transition-all duration-300"
       >
         {/* Thumbnail */}
-        <div className="relative overflow-hidden bg-[#412D15]/20" style={{ height: "200px" }}>
+        <div className="relative overflow-hidden bg-[#D6D4CD]" style={{ height: "200px" }}>
           {project.thumbnail ? (
             <img
               src={project.thumbnail}
@@ -416,14 +413,14 @@ function ProjectCard({ project, index }) {
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <span className="text-3xl font-bold text-[#E1DCC9]/10 font-[Space_Grotesk]">
+              <span className="text-3xl font-bold text-[rgba(23,23,23,0.1)] font-[Space_Grotesk]">
                 {project.title.slice(0, 2).toUpperCase()}
               </span>
             </div>
           )}
 
           {/* Category badge */}
-          <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase bg-[#000000]/80 text-[#E1DCC9]/70 border border-[rgba(225,220,201,0.15)] rounded-md font-[Inter] backdrop-blur-sm">
+          <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase bg-[#F2F1EC]/90 text-[#171717] border border-[rgba(23,23,23,0.15)] rounded-md font-[Inter] backdrop-blur-sm">
             {CATEGORIES.find((c) => c.id === project.category)?.title ?? project.category}
           </span>
 
@@ -435,7 +432,7 @@ function ProjectCard({ project, index }) {
           )}
 
           {/* Arrow on hover */}
-          <div className="absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-[#000000]/70 border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+          <div className="absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-[#F2F1EC]/90 border border-[rgba(23,23,23,0.15)] text-[#171717] opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
               viewBox="0 0 24 24" fill="none" stroke="currentColor"
               strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
@@ -447,10 +444,10 @@ function ProjectCard({ project, index }) {
 
         {/* Content */}
         <div className="p-5">
-          <h3 className="text-base font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-snug group-hover:text-white transition-colors">
+          <h3 className="text-base font-bold text-[#171717] font-[Space_Grotesk] leading-snug group-hover:text-[#B58B42] transition-colors">
             {project.title}
           </h3>
-          <p className="text-xs text-[#E1DCC9]/35 font-[Inter] mt-1">
+          <p className="text-xs text-[#686868] font-[Inter] mt-1">
             {project.engine}
           </p>
         </div>

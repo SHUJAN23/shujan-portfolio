@@ -74,8 +74,8 @@ export default function FeaturedProjects() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         aria-labelledby="projects-heading"
-        className="hidden lg:block relative bg-[#000000] overflow-hidden select-none"
-        style={{ height: "80vh", minHeight: "560px", maxHeight: "760px", borderTop: "1px solid rgba(225,220,201,0.06)" }}
+        className="hidden lg:block relative bg-[#E8E7E1] overflow-hidden select-none"
+        style={{ height: "80vh", minHeight: "560px", maxHeight: "760px", borderTop: "1px solid rgba(23,23,23,0.08)" }}
       >
         {/* Atmospheric glow */}
         <div
@@ -83,7 +83,7 @@ export default function FeaturedProjects() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 55% 55% at 50% 50%, rgba(65,45,21,0.22) 0%, transparent 70%)",
+              "radial-gradient(ellipse 55% 55% at 50% 50%, rgba(181,139,66,0.08) 0%, transparent 70%)",
           }}
         />
 
@@ -106,7 +106,7 @@ export default function FeaturedProjects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-[11px] tracking-[0.3em] uppercase text-[#E1DCC9]/35 font-[Inter] mb-4"
+            className="text-[11px] tracking-[0.3em] uppercase text-[#686868] font-[Inter] mb-4"
           >
             Selected Work
           </motion.p>
@@ -118,7 +118,7 @@ export default function FeaturedProjects() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="font-[Space_Grotesk] font-bold text-[#E1DCC9] text-center leading-none tracking-tight"
+            className="font-[Space_Grotesk] font-bold text-[#171717] text-center leading-none tracking-tight"
             style={{ fontSize: "clamp(3.5rem, 8vw, 7rem)" }}
           >
             Featured
@@ -132,7 +132,7 @@ export default function FeaturedProjects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-sm text-[#E1DCC9]/35 font-[Inter] mt-4 text-center"
+            className="text-sm text-[#686868] font-[Inter] mt-4 text-center"
           >
             Games &amp; interactive experiences
           </motion.p>
@@ -148,7 +148,7 @@ export default function FeaturedProjects() {
             <Link
               to="/games"
               aria-label="Explore my Works"
-              className="group inline-flex items-center justify-center gap-3 min-w-[280px] px-10 py-3.5 rounded-full bg-[#E1DCC9] text-[#000000] text-sm font-bold font-[Inter] tracking-[0.08em] uppercase shadow-[0_0_40px_rgba(225,220,201,0.12)] hover:bg-white hover:shadow-[0_0_60px_rgba(225,220,201,0.25)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 text-center"
+              className="group inline-flex items-center justify-center gap-3 min-w-[280px] px-10 py-3.5 rounded-full bg-[#171717] text-[#F2F1EC] text-sm font-bold font-[Inter] tracking-[0.08em] uppercase shadow-[0_0_40px_rgba(23,23,23,0.12)] hover:bg-[#2e2e2e] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 text-center"
             >
               Explore My Works
               <svg
@@ -175,7 +175,7 @@ export default function FeaturedProjects() {
       <section
         id="projects-mobile"
         aria-labelledby="projects-heading-mobile"
-        className="lg:hidden bg-[#000000] py-14 border-t border-[rgba(225,220,201,0.06)]"
+        className="lg:hidden bg-[#E8E7E1] py-14 border-t border-[rgba(23,23,23,0.08)]"
       >
         <Container>
           <motion.div
@@ -185,12 +185,12 @@ export default function FeaturedProjects() {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <span className="text-[11px] tracking-[0.25em] uppercase text-[#E1DCC9]/35 font-[Inter]">
+            <span className="text-[11px] tracking-[0.25em] uppercase text-[#686868] font-[Inter]">
               Selected Work
             </span>
             <h2
               id="projects-heading-mobile"
-              className="text-3xl font-bold text-[#E1DCC9] font-[Space_Grotesk] mt-2"
+              className="text-3xl font-bold text-[#171717] font-[Space_Grotesk] mt-2"
             >
               Featured Projects
             </h2>
@@ -219,8 +219,8 @@ export default function FeaturedProjects() {
                       decoding="async"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                    <p className="absolute bottom-2 left-2.5 text-[11px] font-semibold text-[#E1DCC9]/90 font-[Space_Grotesk] leading-snug">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#E8E7E1]/70 via-transparent to-transparent" />
+                    <p className="absolute bottom-2 left-2.5 text-[11px] font-semibold text-[#171717] font-[Space_Grotesk] leading-snug">
                       {card.name}
                     </p>
                   </div>
@@ -234,7 +234,7 @@ export default function FeaturedProjects() {
             <Link
               to="/games"
               aria-label="Explore all my game projects"
-              className="group inline-flex items-center justify-center gap-3 min-w-[260px] px-8 py-3.5 rounded-full bg-[#E1DCC9] text-[#000000] text-sm font-bold font-[Inter] tracking-[0.08em] uppercase shadow-[0_0_30px_rgba(225,220,201,0.12)] hover:bg-white transition-all duration-300 text-center"
+              className="group inline-flex items-center justify-center gap-3 min-w-[260px] px-8 py-3.5 rounded-full bg-[#171717] text-[#F2F1EC] text-sm font-bold font-[Inter] tracking-[0.08em] uppercase hover:bg-[#2e2e2e] transition-all duration-300 text-center"
             >
               Explore My Works
               <svg
@@ -290,13 +290,13 @@ function ScatteredCard({ card, index, px, py }) {
       <Link
         to={card.href}
         aria-label={`View ${card.name} project`}
-        className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgba(225,220,201,0.5)] rounded-xl"
+        className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgba(181,139,66,0.6)] rounded-xl"
       >
         <motion.div
           style={{ rotate: card.style.rotate }}
           whileHover={{ rotate: "0deg", scale: 1.06, zIndex: 20 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-xl shadow-[0_24px_64px_rgba(0,0,0,0.7)]"
+          className="relative overflow-hidden rounded-xl shadow-[0_24px_64px_rgba(0,0,0,0.15)]"
         >
           {/* Aspect ratio */}
           <div className="aspect-video">
@@ -314,10 +314,10 @@ function ScatteredCard({ card, index, px, py }) {
 
           {/* Hover overlay — name + view hint */}
           <div className="absolute inset-0 flex flex-col justify-end p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-            <p className="text-sm font-bold text-[#E1DCC9] font-[Space_Grotesk]">{card.name}</p>
-            <p className="text-[10px] text-[#E1DCC9]/50 font-[Inter] mt-0.5 flex items-center justify-between">
+            <p className="text-sm font-bold text-[#191919] font-[Space_Grotesk]">{card.name}</p>
+            <p className="text-[10px] text-[#77736B] font-[Inter] mt-0.5 flex items-center justify-between">
               <span>{card.engine}</span>
-              <span className="text-[#E1DCC9]/70 tracking-wider uppercase text-[9px]">View →</span>
+              <span className="text-[#C49326] tracking-wider uppercase text-[9px]">View →</span>
             </p>
           </div>
 

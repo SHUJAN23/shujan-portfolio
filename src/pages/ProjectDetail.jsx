@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+﻿import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useCallback, useEffect, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "../components/layout/Container";
@@ -20,7 +20,7 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-6">
-        <p className="text-[#E1DCC9]/40 font-[Inter]">Project not found.</p>
+        <p className="text-[#686868] font-[Inter]">Project not found.</p>
         <Link to="/games" className="btn btn-primary">← Back to Projects</Link>
       </div>
     );
@@ -37,7 +37,7 @@ export default function ProjectDetail() {
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.35, delay: 0.1 }}
-            className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium font-[Inter] text-amber-400 hover:text-amber-300 bg-[#0f0a06]/80 border border-amber-400/30 hover:border-amber-400/60 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-200 group cursor-pointer"
+            className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium font-[Inter] text-[#171717] hover:text-[#C49326] bg-[#F3F2ED]/90 border border-[#DEDCD4] hover:border-[#C49326]/50 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.08)] transition-all duration-200 group cursor-pointer"
             aria-label="Back to projects"
           >
             <svg
@@ -64,7 +64,7 @@ export default function ProjectDetail() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-2xl bg-[#1F150C] mb-10"
+          className="relative overflow-hidden rounded-2xl bg-[#E8E7E1] mb-10"
           style={{ height: "420px" }}
         >
           {project.thumbnail && (
@@ -76,10 +76,10 @@ export default function ProjectDetail() {
               onError={(e) => { e.target.style.display = "none"; }}
             />
           )}
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(242,241,236,0.7) 0%, transparent 50%)" }} />
           {/* Category + Status */}
           <div className="absolute top-4 left-4 flex gap-2">
-            <span className="px-3 py-1 text-[11px] font-semibold tracking-wider uppercase bg-[#000000]/80 text-[#E1DCC9]/80 border border-[rgba(225,220,201,0.15)] rounded-md font-[Inter] backdrop-blur-sm">
+            <span className="px-3 py-1 text-[11px] font-semibold tracking-wider uppercase bg-[#F3F2ED]/90 text-[#191919] border border-[#DEDCD4] rounded-md font-[Inter] backdrop-blur-sm">
               {project.category}
             </span>
             {project.status === "wip" && (
@@ -98,13 +98,13 @@ export default function ProjectDetail() {
 
             {/* A. Project Overview */}
             <Section title="Project Overview">
-              <h1 className="text-3xl sm:text-4xl font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-tight mb-1">
+              <h1 className="text-3xl sm:text-4xl font-bold text-[#171717] font-[Space_Grotesk] leading-tight mb-1">
                 {project.title}
               </h1>
               {project.subtitle && (
-                <p className="text-base text-[#E1DCC9]/45 font-[Inter] mb-4">{project.subtitle}</p>
+                <p className="text-base text-[#686868] font-[Inter] mb-4">{project.subtitle}</p>
               )}
-              <p className="text-base text-[#E1DCC9]/60 font-[Inter] leading-[1.8]">
+              <p className="text-base text-[#686868] font-[Inter] leading-[1.8]">
                 {project.description}
               </p>
             </Section>
@@ -135,7 +135,7 @@ export default function ProjectDetail() {
             {/* C. My Contributions */}
             {project.contribution && (
               <Section title="My Contributions">
-                <p className="text-base text-[#E1DCC9]/60 font-[Inter] leading-[1.8]">
+                <p className="text-base text-[#686868] font-[Inter] leading-[1.8]">
                   {project.contribution}
                 </p>
               </Section>
@@ -164,9 +164,9 @@ export default function ProjectDetail() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-[#1F150C] border border-[rgba(225,220,201,0.1)] rounded-2xl p-5 flex flex-col gap-4"
+              className="bg-[#E8E7E1] border border-[rgba(23,23,23,0.1)] rounded-2xl p-5 flex flex-col gap-4"
             >
-              <h3 className="text-xs font-semibold tracking-[0.15em] uppercase text-[#E1DCC9]/70 font-[Inter]">
+              <h3 className="text-xs font-semibold tracking-[0.15em] uppercase text-[#171717] font-[Inter]">
                 Project Info
               </h3>
               <InfoRow label="Category" value={project.category} />
@@ -180,14 +180,14 @@ export default function ProjectDetail() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
-                className="bg-[#1F150C] border border-[rgba(225,220,201,0.1)] rounded-2xl p-5 flex flex-col gap-3"
+                className="bg-[#E8E7E1] border border-[rgba(23,23,23,0.1)] rounded-2xl p-5 flex flex-col gap-3"
               >
-                <h3 className="text-xs font-semibold tracking-[0.15em] uppercase text-[#E1DCC9]/70 font-[Inter]">
+                <h3 className="text-xs font-semibold tracking-[0.15em] uppercase text-[#171717] font-[Inter]">
                   Technologies
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((t) => (
-                    <span key={t} className="px-2.5 py-1 text-[11px] font-medium text-[#E1DCC9]/55 bg-[rgba(225,220,201,0.04)] border border-[rgba(225,220,201,0.1)] rounded-md font-[Inter]">
+                    <span key={t} className="px-2.5 py-1 text-[11px] font-medium text-[#686868] bg-[rgba(23,23,23,0.04)] border border-[rgba(23,23,23,0.1)] rounded-md font-[Inter]">
                       {t}
                     </span>
                   ))}
@@ -239,8 +239,8 @@ function Section({ title, children }) {
       className="flex flex-col gap-4"
     >
       <div className="flex items-center gap-3">
-        <h2 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E1DCC9]/70 font-[Inter]">{title}</h2>
-        <div className="flex-1 h-px bg-[rgba(225,220,201,0.12)]" />
+        <h2 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#171717] font-[Inter]">{title}</h2>
+        <div className="flex-1 h-px bg-[rgba(23,23,23,0.1)]" />
       </div>
       {children}
     </motion.div>
@@ -250,8 +250,8 @@ function Section({ title, children }) {
 function InfoRow({ label, value }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-xs text-[#E1DCC9]/30 font-[Inter]">{label}</span>
-      <span className="text-sm text-[#E1DCC9]/70 font-[Inter]">{value}</span>
+      <span className="text-xs text-[#686868] font-[Inter]">{label}</span>
+      <span className="text-sm text-[#171717] font-[Inter]">{value}</span>
     </div>
   );
 }
@@ -336,10 +336,10 @@ function Gallery({ images, title }) {
               alt={`${title} screenshot ${i + 1}`}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              onError={(e) => { e.target.parentElement.style.background = "#1F150C"; }}
+              onError={(e) => { e.target.parentElement.style.background = "#E8E7E1"; }}
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8 flex items-center justify-center rounded-full bg-black/60 border border-amber-400/30 text-amber-400">
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity w-8 h-8 flex items-center justify-center rounded-full bg-[#171717]/60 border border-amber-400/30 text-amber-400">
                 <ExpandIcon />
               </span>
             </div>
@@ -356,7 +356,7 @@ function Gallery({ images, title }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/92 backdrop-blur-md"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-[#F3F2ED]/95 backdrop-blur-md"
             onClick={close}
             role="dialog"
             aria-modal="true"
@@ -394,7 +394,7 @@ function Gallery({ images, title }) {
               <button
                 onClick={(e) => { e.stopPropagation(); goPrev(); }}
                 aria-label="Previous screenshot"
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                   fill="none" stroke="currentColor" strokeWidth="2"
@@ -409,7 +409,7 @@ function Gallery({ images, title }) {
               <button
                 onClick={(e) => { e.stopPropagation(); goNext(); }}
                 aria-label="Next screenshot"
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                   fill="none" stroke="currentColor" strokeWidth="2"
@@ -423,14 +423,14 @@ function Gallery({ images, title }) {
             <button
               onClick={(e) => { e.stopPropagation(); close(); }}
               aria-label="Close lightbox"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-amber-400/30 text-amber-400 hover:text-amber-300 hover:border-amber-400/60 transition-all duration-200 z-10"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 z-10"
             >
               <CloseIcon />
             </button>
 
             {/* ── Counter ── */}
             {images.length > 1 && (
-              <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-2 rounded-full bg-[#0d0a06]/80 border border-[rgba(225,220,201,0.12)] backdrop-blur-sm">
+              <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#DEDCD4] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
                 {/* Dot strip */}
                 <div className="flex items-center gap-1.5" role="tablist" aria-label="Screenshot position">
                   {images.map((_, i) => (
@@ -442,14 +442,14 @@ function Gallery({ images, title }) {
                       onClick={(e) => { e.stopPropagation(); goTo(i); }}
                       className={`rounded-full transition-all duration-200 ${
                         i === lightboxIndex
-                          ? "w-5 h-1.5 bg-[#E1DCC9]/80"
-                          : "w-1.5 h-1.5 bg-[rgba(225,220,201,0.25)] hover:bg-[rgba(225,220,201,0.5)]"
+                          ? "w-5 h-1.5 bg-[#B58B42]/80"
+                          : "w-1.5 h-1.5 bg-[rgba(23,23,23,0.15)] hover:bg-[rgba(23,23,23,0.3)]"
                       }`}
                     />
                   ))}
                 </div>
                 {/* Numeric counter */}
-                <span className="text-[11px] font-mono text-[#E1DCC9]/40 tabular-nums">
+                <span className="text-[11px] font-mono text-[#686868] tabular-nums">
                   {lightboxIndex + 1} / {images.length}
                 </span>
               </div>
@@ -477,19 +477,19 @@ function AssetBreakdownSection({ data, projectTitle }) {
     >
       {/* ── Section eyebrow + divider ── */}
       <div className="flex items-center gap-3">
-        <h2 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E1DCC9]/70 font-[Inter] whitespace-nowrap">
+        <h2 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#171717] font-[Inter] whitespace-nowrap">
           Asset Breakdown
         </h2>
-        <div className="flex-1 h-px bg-[rgba(225,220,201,0.12)]" />
+        <div className="flex-1 h-px bg-[rgba(23,23,23,0.1)]" />
       </div>
 
       {/* ── Section intro copy ── */}
       <div className="flex flex-col gap-1.5">
-        <h3 className="text-2xl sm:text-3xl font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-tight">
+        <h3 className="text-2xl sm:text-3xl font-bold text-[#171717] font-[Space_Grotesk] leading-tight">
           {data.heading}
         </h3>
         {data.description && (
-          <p className="text-sm text-[#E1DCC9]/50 font-[Inter] leading-relaxed max-w-[60ch]">
+          <p className="text-sm text-[#686868] font-[Inter] leading-relaxed max-w-[60ch]">
             {data.description}
           </p>
         )}
@@ -573,14 +573,14 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
     <>
       {/* ══ Main slideshow card ══ */}
       <div
-        className="relative bg-[#120d08] border border-[rgba(225,220,201,0.09)] rounded-2xl overflow-hidden select-none"
+        className="relative bg-[#FFFFFF] border border-[#DEDCD4] rounded-2xl overflow-hidden select-none shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        {/* ── Large image area ── */}
+        {/* ── Image area — 16:9 aspect ratio, no fixed height stretching ── */}
         <div
-          className="relative overflow-hidden cursor-zoom-in group"
-          style={{ height: "clamp(280px, 44vw, 520px)" }}
+          className="relative w-full overflow-hidden cursor-zoom-in group bg-[#F3F2ED]"
+          style={{ aspectRatio: "16/9" }}
           onClick={() => setLightboxIndex(current)}
           aria-label={`View ${asset.name} full size`}
           role="button"
@@ -597,81 +597,78 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               exit="exit"
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               src={asset.render}
-              alt={`${asset.name} — Blender render`}
+              alt={`${asset.name}`}
               loading="lazy"
               draggable={false}
-              className="absolute inset-0 w-full h-full object-contain"
+              className="absolute inset-0 w-full h-full object-contain p-3"
               onError={(e) => { e.target.style.opacity = "0"; }}
             />
           </AnimatePresence>
 
-          {/* Subtle dark vignette at bottom for text contrast */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
-            style={{ background: "linear-gradient(to top, rgba(10,7,4,0.85) 0%, transparent 100%)" }}
-          />
-
           {/* Zoom hint */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 w-9 h-9 flex items-center justify-center rounded-full bg-black/60 border border-amber-400/30 text-amber-400">
+            <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 w-9 h-9 flex items-center justify-center rounded-full bg-[#FFFFFF]/80 border border-[#C49326]/40 text-[#C49326]">
               <ExpandIcon />
             </span>
           </div>
 
           {/* Category pill — top left */}
           {asset.category && (
-            <span className="absolute top-4 left-4 px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase bg-[#000]/70 text-amber-400/80 border border-amber-400/20 rounded-md font-[Inter] backdrop-blur-sm">
+            <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase bg-[#FFFFFF]/90 text-[#191919] border border-[#DEDCD4] rounded-md font-[Inter] backdrop-blur-sm">
               {asset.category}
             </span>
           )}
 
           {/* Counter — top right */}
-          <span className="absolute top-4 right-4 px-3 py-1 text-[11px] font-mono text-[#E1DCC9]/50 bg-[#000]/70 border border-[rgba(225,220,201,0.1)] rounded-full backdrop-blur-sm tabular-nums">
+          <span className="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-mono text-[#686868] bg-[#FFFFFF]/90 border border-[#DEDCD4] rounded-full backdrop-blur-sm tabular-nums">
             {pad(current + 1)} / {pad(total)}
           </span>
         </div>
 
         {/* ── Info bar below image ── */}
-        <div className="px-6 py-5 flex flex-col gap-1 border-t border-[rgba(225,220,201,0.07)]">
+        <div className="px-5 py-4 flex flex-col gap-1 border-t border-[#DEDCD4]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={asset.id + "-info"}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2 }}
+              className="flex items-start justify-between gap-3"
             >
-              <p className="text-base sm:text-lg font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-snug">
-                {asset.name}
-              </p>
-              <p className="text-sm text-[#E1DCC9]/50 font-[Inter] leading-relaxed mt-1 max-w-[62ch]">
-                {asset.description}
-              </p>
-              <div className="flex items-center gap-2 mt-3">
-                <span className="text-[11px] px-2.5 py-1 rounded-md border border-[rgba(225,220,201,0.12)] text-[#E1DCC9]/40 font-[Inter]">
-                  {asset.software}
-                </span>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[#191919] font-[Space_Grotesk] leading-snug">
+                  {asset.name}
+                </p>
+                <p className="text-xs text-[#686868] font-[Inter] leading-relaxed mt-1 max-w-[56ch]">
+                  {asset.description}
+                </p>
               </div>
+              <span className="flex-shrink-0 text-[10px] px-2 py-0.5 rounded border border-[#DEDCD4] text-[#686868] font-[Inter] whitespace-nowrap mt-0.5">
+                {asset.software}
+              </span>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* ── Prev / Next arrows ── */}
+        {/* ── Prev / Next arrows — centred on image area ── */}
         {total > 1 && (
           <>
             <button
               onClick={goPrev}
               aria-label="Previous asset"
-              className="absolute left-3 top-[calc(clamp(280px,44vw,520px)/2)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+              className="absolute left-2 top-[calc(50%-30px)] -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 z-10"
+              style={{ top: "calc((100% - 60px) / 2 * 9/16)" }}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
             </button>
             <button
               onClick={goNext}
               aria-label="Next asset"
-              className="absolute right-3 top-[calc(clamp(280px,44vw,520px)/2)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+              className="absolute right-2 w-9 h-9 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 z-10"
+              style={{ top: "calc((100% - 60px) / 2 * 9/16)" }}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
             </button>
           </>
         )}
@@ -691,10 +688,10 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               aria-selected={i === current}
               aria-label={`Go to ${a.name}`}
               onClick={() => goTo(i, i > current ? 1 : -1)}
-              className={`relative flex-shrink-0 rounded-xl overflow-hidden transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 ${
+              className={`relative flex-shrink-0 rounded-xl overflow-hidden transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C49326]/60 ${
                 i === current
-                  ? "ring-2 ring-amber-400/70 opacity-100"
-                  : "ring-1 ring-[rgba(225,220,201,0.08)] opacity-45 hover:opacity-75 hover:ring-[rgba(225,220,201,0.2)]"
+                  ? "ring-2 ring-[#C49326]/70 opacity-100"
+                  : "ring-1 ring-[rgba(23,23,23,0.1)] opacity-55 hover:opacity-85 hover:ring-[rgba(23,23,23,0.2)]"
               }`}
               style={{ width: "72px", height: "52px" }}
             >
@@ -702,7 +699,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
                 src={a.render}
                 alt={a.name}
                 loading="lazy"
-                className="w-full h-full object-contain bg-[#120d08]"
+                className="w-full h-full object-contain bg-[#E8E7E1]"
               />
             </button>
           ))}
@@ -721,8 +718,8 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               onClick={() => goTo(i, i > current ? 1 : -1)}
               className={`rounded-full transition-all duration-200 ${
                 i === current
-                  ? "w-6 h-1.5 bg-amber-400/80"
-                  : "w-1.5 h-1.5 bg-[rgba(225,220,201,0.2)] hover:bg-[rgba(225,220,201,0.45)]"
+                  ? "w-6 h-1.5 bg-[#B58B42]"
+                  : "w-1.5 h-1.5 bg-[rgba(23,23,23,0.15)] hover:bg-[rgba(23,23,23,0.35)]"
               }`}
             />
           ))}
@@ -738,7 +735,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/94 backdrop-blur-md"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-[#F3F2ED]/95 backdrop-blur-md"
             onClick={() => setLightboxIndex(null)}
             role="dialog"
             aria-modal="true"
@@ -764,11 +761,11 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               </AnimatePresence>
 
               {/* Asset name overlay */}
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-black/70 border border-[rgba(225,220,201,0.12)] backdrop-blur-sm flex items-center gap-3">
-                <span className="text-xs font-semibold text-[#E1DCC9]/70 font-[Space_Grotesk]">
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#DEDCD4] shadow-[0_2px_8px_rgba(0,0,0,0.08)] flex items-center gap-3">
+                <span className="text-xs font-semibold text-[#191919] font-[Space_Grotesk]">
                   {assets[lightboxIndex].name}
                 </span>
-                <span className="text-[11px] font-mono text-[#E1DCC9]/35 tabular-nums">
+                <span className="text-[11px] font-mono text-[#686868] tabular-nums">
                   {pad(lightboxIndex + 1)} / {pad(total)}
                 </span>
               </div>
@@ -779,7 +776,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               <button
                 onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i - 1 + total) % total); }}
                 aria-label="Previous asset"
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
@@ -790,7 +787,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
               <button
                 onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i + 1) % total); }}
                 aria-label="Next asset"
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
               </button>
@@ -800,7 +797,7 @@ function AssetBreakdownSlideshow({ assets, projectTitle }) {
             <button
               onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
               aria-label="Close"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-amber-400/30 text-amber-400 hover:text-amber-300 hover:border-amber-400/60 transition-all duration-200 z-10"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 z-10"
             >
               <CloseIcon />
             </button>
@@ -907,7 +904,7 @@ function MediaCarousel({ videoId, images, title }) {
   return (
     <>
       <div
-        className="relative bg-[#0d0905] border border-[rgba(225,220,201,0.09)] rounded-2xl overflow-hidden select-none"
+        className="relative bg-[#F3F2ED] border border-[#DEDCD4] rounded-2xl overflow-hidden select-none"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -923,7 +920,7 @@ function MediaCarousel({ videoId, images, title }) {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 bg-[#0d0905]"
+                className="absolute inset-0 bg-[#F3F2ED]"
               >
                 {videoActive ? (
                   <iframe
@@ -945,12 +942,12 @@ function MediaCarousel({ videoId, images, title }) {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/35 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-                      <span className="w-16 h-16 flex items-center justify-center rounded-full bg-[#E1DCC9]/90 group-hover:bg-white transition-colors shadow-xl">
-                        <PlayIcon color="#000" />
+                      <span className="w-16 h-16 flex items-center justify-center rounded-full bg-[#191919]/90 group-hover:bg-[#191919] transition-colors shadow-xl">
+                        <PlayIcon color="#F3F2ED" />
                       </span>
                     </div>
                     {/* Video label */}
-                    <span className="absolute bottom-4 left-4 px-3 py-1 text-[10px] font-semibold tracking-wider uppercase bg-black/70 text-amber-400/80 border border-amber-400/20 rounded-md font-[Inter] backdrop-blur-sm">
+                    <span className="absolute bottom-4 left-4 px-3 py-1 text-[10px] font-semibold tracking-wider uppercase bg-[#171717]/70 text-amber-400/80 border border-amber-400/20 rounded-md font-[Inter] backdrop-blur-sm">
                       Gameplay Video
                     </span>
                   </button>
@@ -982,7 +979,7 @@ function MediaCarousel({ videoId, images, title }) {
                 />
                 {/* Hover zoom hint */}
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/18 transition-colors flex items-center justify-center pointer-events-none">
-                  <span className="opacity-0 group-hover:opacity-100 transition-opacity w-9 h-9 flex items-center justify-center rounded-full bg-black/60 border border-amber-400/30 text-amber-400">
+                  <span className="opacity-0 group-hover:opacity-100 transition-opacity w-9 h-9 flex items-center justify-center rounded-full bg-[#171717]/60 border border-amber-400/30 text-amber-400">
                     <ExpandIcon />
                   </span>
                 </div>
@@ -991,7 +988,7 @@ function MediaCarousel({ videoId, images, title }) {
           </AnimatePresence>
 
           {/* Counter — top right */}
-          <span className="absolute top-3 right-3 px-3 py-1 text-[11px] font-mono text-[#E1DCC9]/55 bg-[#000]/70 border border-[rgba(225,220,201,0.1)] rounded-full backdrop-blur-sm tabular-nums z-10 pointer-events-none">
+          <span className="absolute top-3 right-3 px-3 py-1 text-[11px] font-mono text-[#686868] bg-[#F2F1EC]/80 border border-[rgba(23,23,23,0.1)] rounded-full backdrop-blur-sm tabular-nums z-10 pointer-events-none">
             {current + 1} / {total}
           </span>
         </div>
@@ -1000,7 +997,7 @@ function MediaCarousel({ videoId, images, title }) {
         <button
           onClick={goPrev}
           aria-label="Previous item"
-          className="absolute left-3 top-[calc(50%-32px)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0905]/85 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+          className="absolute left-3 top-[calc(50%-32px)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#171717]/85 border border-amber-400/25 text-amber-400 hover:bg-[#E8E7E1] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
@@ -1009,7 +1006,7 @@ function MediaCarousel({ videoId, images, title }) {
         <button
           onClick={goNext}
           aria-label="Next item"
-          className="absolute right-3 top-[calc(50%-32px)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#0d0905]/85 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+          className="absolute right-3 top-[calc(50%-32px)] -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#171717]/85 border border-amber-400/25 text-amber-400 hover:bg-[#E8E7E1] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
@@ -1038,16 +1035,16 @@ function MediaCarousel({ videoId, images, title }) {
           >
             {it.type === "video" ? (
               <>
-                <img src={ytPoster} alt="Video thumbnail" className="w-full h-full object-cover bg-[#0d0905]" />
+                <img src={ytPoster} alt="Video thumbnail" className="w-full h-full object-cover bg-[#F3F2ED]" />
                 {/* Play icon overlay on video thumb */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                  <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#E1DCC9]/80">
-                    <PlayIcon color="#000" />
+                <div className="absolute inset-0 flex items-center justify-center bg-[#171717]/30">
+                  <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#191919]/80">
+                    <PlayIcon color="#F3F2ED" />
                   </span>
                 </div>
               </>
             ) : (
-              <img src={it.src} alt={`Screenshot ${i}`} loading="lazy" className="w-full h-full object-cover bg-[#0d0905]" />
+              <img src={it.src} alt={`Screenshot ${i}`} loading="lazy" className="w-full h-full object-cover bg-[#F3F2ED]" />
             )}
           </button>
         ))}
@@ -1064,8 +1061,8 @@ function MediaCarousel({ videoId, images, title }) {
             onClick={() => goTo(i, i > current ? 1 : -1)}
             className={`rounded-full transition-all duration-200 ${
               i === current
-                ? "w-6 h-1.5 bg-amber-400/80"
-                : "w-1.5 h-1.5 bg-[rgba(225,220,201,0.2)] hover:bg-[rgba(225,220,201,0.45)]"
+                ? "w-6 h-1.5 bg-[#B58B42]"
+                : "w-1.5 h-1.5 bg-[rgba(23,23,23,0.15)] hover:bg-[rgba(23,23,23,0.35)]"
             }`}
           />
         ))}
@@ -1080,7 +1077,7 @@ function MediaCarousel({ videoId, images, title }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/94 backdrop-blur-md"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-[#F3F2ED]/95 backdrop-blur-md"
             onClick={() => setLightboxIndex(null)}
             role="dialog"
             aria-modal="true"
@@ -1105,8 +1102,8 @@ function MediaCarousel({ videoId, images, title }) {
               </AnimatePresence>
 
               {/* Counter */}
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-black/70 border border-[rgba(225,220,201,0.12)] backdrop-blur-sm">
-                <span className="text-[11px] font-mono text-[#E1DCC9]/50 tabular-nums">
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#DEDCD4] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+                <span className="text-[11px] font-mono text-[#191919] tabular-nums">
                   {pad(lightboxIndex)} / {pad(images.length - 1)}
                 </span>
               </div>
@@ -1117,7 +1114,7 @@ function MediaCarousel({ videoId, images, title }) {
               <button
                 onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => i <= 0 ? images.length - 1 : i - 1); }}
                 aria-label="Previous screenshot"
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
               </button>
@@ -1128,7 +1125,7 @@ function MediaCarousel({ videoId, images, title }) {
               <button
                 onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i + 1) % images.length); }}
                 aria-label="Next screenshot"
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#0d0a06]/80 border border-amber-400/25 text-amber-400 hover:bg-[#1F150C] hover:border-amber-400/55 transition-all duration-200 backdrop-blur-sm z-10"
+                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 backdrop-blur-sm z-10"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
               </button>
@@ -1138,7 +1135,7 @@ function MediaCarousel({ videoId, images, title }) {
             <button
               onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
               aria-label="Close lightbox"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-[#1F150C] border border-amber-400/30 text-amber-400 hover:text-amber-300 hover:border-amber-400/60 transition-all duration-200 z-10"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] border border-[#DEDCD4] text-[#191919] hover:border-[#C49326] hover:text-[#C49326] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 z-10"
             >
               <CloseIcon />
             </button>
@@ -1154,7 +1151,7 @@ function YoutubeEmbed({ youtubeId, title }) {
   const ytPoster = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 
   return (
-    <div className="relative overflow-hidden rounded-xl aspect-video bg-[#1F150C]">
+    <div className="relative overflow-hidden rounded-xl aspect-video bg-[#E8E7E1]">
       {active ? (
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`}
@@ -1167,8 +1164,8 @@ function YoutubeEmbed({ youtubeId, title }) {
         <button onClick={() => setActive(true)} className="group absolute inset-0 w-full h-full" aria-label={`Play ${title} video`}>
           <img src={ytPoster} alt={`${title} video thumbnail`} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-            <span className="w-16 h-16 flex items-center justify-center rounded-full bg-[#E1DCC9]/90 group-hover:bg-white transition-colors shadow-lg">
-              <PlayIcon color="#000" />
+            <span className="w-16 h-16 flex items-center justify-center rounded-full bg-[#191919]/90 group-hover:bg-[#191919] transition-colors shadow-lg">
+              <PlayIcon color="#F3F2ED" />
             </span>
           </div>
         </button>
@@ -1197,7 +1194,7 @@ const BreakdownItem = memo(function BreakdownItem({ item, index, isOpen, onToggl
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.04 }}
       className={`border rounded-xl overflow-hidden transition-colors duration-200 ${
-        isOpen ? "border-[rgba(225,220,201,0.22)] bg-[#1F150C]" : "border-[rgba(225,220,201,0.09)] bg-[#1F150C]/50 hover:border-[rgba(225,220,201,0.16)]"
+        isOpen ? "border-[#C49326]/30 bg-[#FFFFFF]" : "border-[#DEDCD4] bg-[#FFFFFF] hover:border-[rgba(23,23,23,0.18)]"
       }`}
     >
       <button
@@ -1206,15 +1203,15 @@ const BreakdownItem = memo(function BreakdownItem({ item, index, isOpen, onToggl
         className="w-full flex items-center gap-3 px-4 py-3 text-left cursor-pointer group"
       >
         <span className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center border transition-colors duration-200 ${
-          isOpen ? "bg-[#412D15]/60 border-[rgba(225,220,201,0.18)] text-[#E1DCC9]/75" : "bg-[#412D15]/20 border-[rgba(225,220,201,0.07)] text-[#E1DCC9]/30 group-hover:text-[#E1DCC9]/55"
+          isOpen ? "bg-[#FFFFFF] border-[#C49326]/30 text-[#C49326]" : "bg-[#F3F2ED] border-[#DEDCD4] text-[#77736B] group-hover:text-[#C49326]"
         }`}>
           {getBreakdownIcon(item.icon)}
         </span>
         <div className="flex-1 min-w-0">
-          <p className={`text-sm font-semibold font-[Space_Grotesk] transition-colors ${isOpen ? "text-[#E1DCC9]" : "text-[#E1DCC9]/65"}`}>{item.label}</p>
-          {!isOpen && <p className="text-xs text-[#E1DCC9]/30 font-[Inter] truncate mt-0.5">{item.summary}</p>}
+          <p className={`text-sm font-semibold font-[Space_Grotesk] transition-colors ${isOpen ? "text-[#191919]" : "text-[#77736B]"}`}>{item.label}</p>
+          {!isOpen && <p className="text-xs text-[#686868] font-[Inter] truncate mt-0.5">{item.summary}</p>}
         </div>
-        <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className={`flex-shrink-0 ${isOpen ? "text-[#E1DCC9]/50" : "text-[#E1DCC9]/15"}`} aria-hidden="true">
+        <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className={`flex-shrink-0 ${isOpen ? "text-[#77736B]" : "text-[#DEDCD4]"}`} aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
         </motion.span>
       </button>
@@ -1228,8 +1225,8 @@ const BreakdownItem = memo(function BreakdownItem({ item, index, isOpen, onToggl
             className="overflow-hidden"
           >
             <div className="px-4 pb-4 pt-0">
-              <div className="w-full h-px bg-[rgba(225,220,201,0.07)] mb-3" />
-              <p className="text-sm text-[#E1DCC9]/50 font-[Inter] leading-relaxed">{item.details}</p>
+              <div className="w-full h-px bg-[rgba(23,23,23,0.07)] mb-3" />
+              <p className="text-sm text-[#686868] font-[Inter] leading-relaxed">{item.details}</p>
             </div>
           </motion.div>
         )}

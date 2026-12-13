@@ -2,14 +2,14 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-background: #000000;
-  --color-secondary: #1F150C;
-  --color-card: #412D15;
-  --color-text: #E1DCC9;
-  --color-border: rgba(225, 220, 201, 0.15);
-  --color-border-hover: rgba(225, 220, 201, 0.3);
-  --color-accent: #E1DCC9;
+  /* ── Light theme colour tokens ── */
+  --color-background: #F2F1EC;
+  --color-secondary:  #E8E7E1;
+  --color-card:       #D6D4CD;
+  --color-text:       #171717;
+  --color-border:     rgba(23, 23, 23, 0.12);
+  --color-border-hover: rgba(23, 23, 23, 0.28);
+  --color-accent:     #B58B42;
 
   /* Fonts */
   --font-heading: "Space Grotesk", sans-serif;
@@ -48,8 +48,8 @@
   }
 
   ::selection {
-    background-color: var(--color-card);
-    color: var(--color-text);
+    background-color: var(--color-accent);
+    color: #ffffff;
   }
 
   /* Custom Scrollbar */
@@ -58,7 +58,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-background);
+    background: var(--color-secondary);
   }
 
   ::-webkit-scrollbar-thumb {
@@ -67,7 +67,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-secondary);
+    background: #c4c2bb;
   }
 
   /* Headings */
@@ -127,7 +127,7 @@
   box-sizing: border-box;
 }
 .btn:focus-visible {
-  outline: 2px solid rgba(225, 220, 201, 0.6);
+  outline: 2px solid #B58B42;
   outline-offset: 2px;
 }
 .btn-sm {
@@ -142,27 +142,27 @@
   font-weight: 600;
 }
 .btn-primary {
-  background-color: #E1DCC9;
-  color: #000000;
+  background-color: #171717;
+  color: #F2F1EC;
   font-weight: 600;
   border: none;
 }
-.btn-primary:hover { background-color: rgba(225, 220, 201, 0.85); }
+.btn-primary:hover { background-color: #2e2e2e; }
 .btn-outline {
   background-color: transparent;
-  color: #E1DCC9;
-  border: 1px solid rgba(225, 220, 201, 0.35);
+  color: #171717;
+  border: 1px solid rgba(23, 23, 23, 0.3);
 }
 .btn-outline:hover {
-  border-color: rgba(225, 220, 201, 0.75);
-  background-color: rgba(225, 220, 201, 0.04);
+  border-color: rgba(23, 23, 23, 0.65);
+  background-color: rgba(23, 23, 23, 0.04);
 }
 .btn-ghost {
   background-color: transparent;
-  color: rgba(225, 220, 201, 0.55);
+  color: rgba(23, 23, 23, 0.55);
   border: none;
 }
 .btn-ghost:hover {
-  color: #E1DCC9;
-  background-color: rgba(225, 220, 201, 0.05);
+  color: #171717;
+  background-color: rgba(23, 23, 23, 0.05);
 }

@@ -18,16 +18,65 @@
       "/assets/images/ruins-shot4.png"
     ],
     "assetBreakdown": {
-      "heading": "Built From Individual Assets.",
+      "heading": "Environment Asset Development & Integration.",
       "description": "A closer look at the 3D assets and props I created and integrated into this environment.",
       "assets": [
-        { "id": "ac1", "name": "Ruined Stone Pillar", "description": "A weathered stone pillar with chipped edges and aged surface detail, used throughout the ruins as a structural element.", "software": "Blender", "category": "Architecture", "render": "/assets/images/Projects/Ruins1/AC1.png" },
-        { "id": "ac2", "name": "Crumbled Wall Section", "description": "Modular crumbled wall piece designed to tile seamlessly, allowing flexible layout of ruined structures.", "software": "Blender", "category": "Architecture", "render": "/assets/images/Projects/Ruins1/AC2.png" },
-        { "id": "ac3", "name": "Overgrown Stone Block", "description": "Fallen stone block with moss and vegetation growth, adding organic detail and a sense of age to the scene.", "software": "Blender", "category": "Props", "render": "/assets/images/Projects/Ruins1/AC3.png" },
-        { "id": "ac4", "name": "Archway Fragment", "description": "A broken archway segment that hints at the original structure's scale and architectural style.", "software": "Blender", "category": "Architecture", "render": "/assets/images/Projects/Ruins1/AC4.png" },
-        { "id": "ac5", "name": "Scattered Rubble", "description": "A collection of loose stone debris pieces used to dress the ground and add visual weight around larger structures.", "software": "Blender", "category": "Props", "render": "/assets/images/Projects/Ruins1/AC5.png" },
-        { "id": "ac6", "name": "Stone Step Block", "description": "Weathered stepped platform block used to build tiered levels and elevation changes within the ruins.", "software": "Blender", "category": "Architecture", "render": "/assets/images/Projects/Ruins1/AC6.png" },
-        { "id": "ac7", "name": "Decorative Carved Stone", "description": "Ornamental stone piece with carved surface patterns, placed as a detail element to suggest a once-elaborate civilisation.", "software": "Blender", "category": "Detail", "render": "/assets/images/Projects/Ruins1/AC7.png" }
+        {
+          "id": "ac1",
+          "name": "Modular Doorway Wall",
+          "description": "Modular doorway wall asset created in Blender as part of an architectural kit for the ruins environment.",
+          "software": "Blender",
+          "category": "Modular Architecture",
+          "render": "/assets/images/Projects/Ruins1/AC1.png"
+        },
+        {
+          "id": "ac2",
+          "name": "Modular Architecture Kit",
+          "description": "Collection of modular architecture pieces built in Blender, designed to tile and combine into flexible ruin structures.",
+          "software": "Blender",
+          "category": "Modular Architecture",
+          "render": "/assets/images/Projects/Ruins1/AC2.png"
+        },
+        {
+          "id": "ac3",
+          "name": "Modular Wall Integration",
+          "description": "Modular wall assets imported and assembled inside Unreal Engine to form the ruins environment layout.",
+          "software": "Unreal Engine",
+          "category": "Engine Integration",
+          "render": "/assets/images/Projects/Ruins1/AC3.png"
+        },
+        {
+          "id": "ac4",
+          "name": "Wooden Tankard – Texturing",
+          "description": "Wooden tankard prop textured in Blender, adding surface detail and material definition to the finished asset.",
+          "software": "Blender",
+          "category": "Prop Creation",
+          "render": "/assets/images/Projects/Ruins1/AC4.png"
+        },
+        {
+          "id": "ac5",
+          "name": "Wooden Tankard – Scene Integration",
+          "description": "Textured wooden tankard prop placed inside Unreal Engine as a scene dressing element within the environment.",
+          "software": "Unreal Engine",
+          "category": "Engine Integration",
+          "render": "/assets/images/Projects/Ruins1/AC5.png"
+        },
+        {
+          "id": "ac6",
+          "name": "Wooden Barrel – Material Setup",
+          "description": "Wooden barrel asset with material configuration applied in Blender, preparing surface properties for real-time use.",
+          "software": "Blender",
+          "category": "Material Creation",
+          "render": "/assets/images/Projects/Ruins1/AC6.png"
+        },
+        {
+          "id": "ac7",
+          "name": "Environment Material Setup",
+          "description": "Material configuration and surface setup applied to environment assets inside Unreal Engine.",
+          "software": "Unreal Engine",
+          "category": "Material Creation",
+          "render": "/assets/images/Projects/Ruins1/AC7.png"
+        }
       ]
     },
     "breakdown": [],
@@ -117,20 +166,97 @@
       "/assets/images/Projects/ScrapWars/Scean9.png"
     ],
     "assetBreakdown": {
-      "heading": "3D Asset Creation & Integration.",
+      "heading": "3D Asset Development & Integration.",
       "description": "Vehicles and environment props created in Blender, then imported into Unity with materials, colliders and gameplay systems configured.",
       "assets": [
-        { "id": "sw-ai1",  "name": "Asset Integration — 01",  "description": "Blender-created vehicle asset imported into Unity with material and collider setup applied.",                               "software": "Blender / Unity", "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI1.png"   },
-        { "id": "sw-ai2",  "name": "Asset Integration — 02",  "description": "Vehicle mesh with UV mapping and texturing prepared for real-time use in Unity.",                                           "software": "Blender / Unity", "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI2.webp"  },
-        { "id": "sw-ai3",  "name": "Asset Integration — 03",  "description": "Environment prop asset integrated into the arena scene with material configuration.",                                       "software": "Blender / Unity", "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI3.png"   },
-        { "id": "sw-ai4",  "name": "Asset Integration — 04",  "description": "Asset positioned within the game environment with collider and physics layer assignment.",                                 "software": "Blender / Unity", "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI4.png"   },
-        { "id": "sw-ai5",  "name": "Asset Integration — 05",  "description": "Vehicle asset showing the relationship between the Blender model and the Unity scene placement.",                        "software": "Blender / Unity", "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI5.png"   },
-        { "id": "sw-ai6",  "name": "Asset Integration — 06",  "description": "Lighting and shadow interaction with integrated assets tested inside Unity.",                                                "software": "Unity",           "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI6.png"   },
-        { "id": "sw-ai7",  "name": "Asset Integration — 07",  "description": "Multiple assets placed and configured across the arena environment.",                                                      "software": "Unity",           "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI7.png"   },
-        { "id": "sw-ai8",  "name": "Asset Integration — 08",  "description": "Close-up detail of surface materials and prop dressing applied to the arena.",                                             "software": "Unity",           "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI8.png"   },
-        { "id": "sw-ai9",  "name": "Asset Integration — 09",  "description": "Wide composition view of the fully dressed arena with all assets in place.",                                               "software": "Unity",           "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI9.png"   },
-        { "id": "sw-ai10", "name": "Asset Integration — 10",  "description": "Final framing shot showing the completed environment ready for gameplay.",                                                  "software": "Unity",           "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI10.webp" },
-        { "id": "sw-ai11", "name": "Asset Integration — 11",  "description": "Cinematic angle capturing the arena atmosphere and scene composition at completion.",                                      "software": "Unity",           "category": "Asset Integration", "render": "/assets/images/Projects/ScrapWars/AI11.png"  }
+        {
+          "id": "sw-ai1",
+          "name": "Ambassador – Vehicle Modeling",
+          "description": "3D modeling of the Ambassador vehicle in Blender, building the body shape and overall structure of the car.",
+          "software": "Blender",
+          "category": "3D Modeling",
+          "render": "/assets/images/Projects/ScrapWars/AI1.png"
+        },
+        {
+          "id": "sw-ai2",
+          "name": "Ambassador – Vehicle Render",
+          "description": "Final render of the completed Ambassador vehicle asset, showcasing the finished 3D model from Blender.",
+          "software": "Blender",
+          "category": "Asset Showcase",
+          "render": "/assets/images/Projects/ScrapWars/AI2.webp"
+        },
+        {
+          "id": "sw-ai3",
+          "name": "Vehicle Integration in Unity",
+          "description": "Blender-created vehicles imported into Unity and placed within the game environment.",
+          "software": "Unity",
+          "category": "Engine Integration",
+          "render": "/assets/images/Projects/ScrapWars/AI3.png"
+        },
+        {
+          "id": "sw-ai4",
+          "name": "Truck – Vehicle Modeling",
+          "description": "3D modeling of the Truck vehicle in Blender, defining its proportions and structural form.",
+          "software": "Blender",
+          "category": "3D Modeling",
+          "render": "/assets/images/Projects/ScrapWars/AI4.png"
+        },
+        {
+          "id": "sw-ai5",
+          "name": "Truck – Vehicle Render",
+          "description": "Final render of the completed Truck asset, showing the finished model ready for export.",
+          "software": "Blender",
+          "category": "Asset Showcase",
+          "render": "/assets/images/Projects/ScrapWars/AI5.png"
+        },
+        {
+          "id": "sw-ai6",
+          "name": "Van – Vehicle Modeling",
+          "description": "3D modeling of the Van vehicle in Blender, constructing its overall geometry and body layout.",
+          "software": "Blender",
+          "category": "3D Modeling",
+          "render": "/assets/images/Projects/ScrapWars/AI6.png"
+        },
+        {
+          "id": "sw-ai7",
+          "name": "Van – Vehicle Render",
+          "description": "Final render of the completed Van asset from Blender, ready for integration into Unity.",
+          "software": "Blender",
+          "category": "Asset Showcase",
+          "render": "/assets/images/Projects/ScrapWars/AI7.png"
+        },
+        {
+          "id": "sw-ai8",
+          "name": "Car – Vehicle Modeling",
+          "description": "3D modeling of the Car vehicle in Blender, shaping its body and structural details.",
+          "software": "Blender",
+          "category": "3D Modeling",
+          "render": "/assets/images/Projects/ScrapWars/AI8.png"
+        },
+        {
+          "id": "sw-ai9",
+          "name": "Car – Vehicle Render",
+          "description": "Final render of the completed Car asset, showcasing the finished 3D model from Blender.",
+          "software": "Blender",
+          "category": "Asset Showcase",
+          "render": "/assets/images/Projects/ScrapWars/AI9.png"
+        },
+        {
+          "id": "sw-ai10",
+          "name": "Windmill – Environment Prop",
+          "description": "3D environment prop created in Blender, designed as a decorative and atmospheric element for the game world.",
+          "software": "Blender",
+          "category": "Environment Asset",
+          "render": "/assets/images/Projects/ScrapWars/AI10.webp"
+        },
+        {
+          "id": "sw-ai11",
+          "name": "Scrap Wars – 3D Title",
+          "description": "3D typographic title created in Blender for the Scrap Wars game, used as a visual branding element.",
+          "software": "Blender",
+          "category": "3D Typography",
+          "render": "/assets/images/Projects/ScrapWars/AI11.png"
+        }
       ]
     },
     "breakdown": [

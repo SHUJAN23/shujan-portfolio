@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import Container from "../layout/Container";
 
-// ── Showcase slides — curated hero renders ────────────────────────────────────
 const SLIDES = [
   { id: 1, label: "Asset Collection",   src: "/assets/images/models/HomePageAssetDisplay.webp" },
   { id: 2, label: "Ambassador Vehicle", src: "/assets/images/models/Ambassdor.webp" },
@@ -15,24 +14,18 @@ const SLIDES = [
 
 export default function Showcase() {
   const [current, setCurrent] = useState(0);
-  const [dir, setDir]         = useState(1); // 1 = next, -1 = prev
+  const [dir, setDir]         = useState(1);
 
-  const go = useCallback((next) => {
-    setDir(next > current ? 1 : -1);
-    setCurrent(next);
-  }, [current]);
-
+  const go   = useCallback((next) => { setDir(next > current ? 1 : -1); setCurrent(next); }, [current]);
   const prev = useCallback(() => go((current - 1 + SLIDES.length) % SLIDES.length), [current, go]);
   const next = useCallback(() => go((current + 1) % SLIDES.length), [current, go]);
 
-  // Auto-advance every 5s
   useEffect(() => {
     const t = setTimeout(() => next(), 5000);
     return () => clearTimeout(t);
   }, [current, next]);
 
-  const slide = SLIDES[current];
-
+  const slide    = SLIDES[current];
   const variants = {
     enter:  (d) => ({ opacity: 0, x: d > 0 ? 40 : -40 }),
     center: { opacity: 1, x: 0 },
@@ -43,11 +36,9 @@ export default function Showcase() {
     <section
       id="asset-library"
       aria-label="3D Asset Showcase"
-      className="border-t border-[rgba(225,220,201,0.08)] pt-8 pb-16 lg:pt-10 lg:pb-24 bg-[#000000]"
+      className="border-t border-[rgba(23,23,23,0.08)] pt-8 pb-16 lg:pt-10 lg:pb-24 bg-[#F2F1EC]"
     >
       <Container>
-
-        {/* ── Heading ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -55,24 +46,24 @@ export default function Showcase() {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#E1DCC9]/35 font-[Inter]">
+          <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#686868] font-[Inter]">
             Asset Library
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#E1DCC9] font-[Space_Grotesk] leading-[1.1] mt-2">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#171717] font-[Space_Grotesk] leading-[1.1] mt-2">
             3D Assets
           </h2>
-          <p className="text-base text-[#E1DCC9]/50 font-[Inter] mt-3 max-w-[44ch] leading-[1.75]">
+          <p className="text-base text-[#686868] font-[Inter] mt-3 max-w-[44ch] leading-[1.75]">
             Game-ready assets crafted in Blender.
           </p>
         </motion.div>
 
-        {/* ── Main image stage ── */}
+        {/* Main image stage */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-2xl bg-[#1F150C] group"
+          className="relative overflow-hidden rounded-2xl bg-[#E8E7E1] border border-[rgba(23,23,23,0.08)] group shadow-[0_4px_32px_rgba(0,0,0,0.06)]"
           style={{ aspectRatio: "16/7" }}
         >
           <AnimatePresence custom={dir} mode="wait">
@@ -92,18 +83,17 @@ export default function Showcase() {
             />
           </AnimatePresence>
 
-          {/* Vignette */}
+          {/* Subtle bottom gradient for label readability */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              background:
-                "linear-gradient(to right, rgba(0,0,0,0.35) 0%, transparent 25%, transparent 75%, rgba(0,0,0,0.35) 100%), linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.55) 100%)",
+              background: "linear-gradient(to bottom, transparent 55%, rgba(232,231,225,0.85) 100%)",
             }}
           />
 
-          {/* Slide label — bottom left */}
+          {/* Slide label */}
           <div className="absolute bottom-5 left-6 flex items-end gap-3">
-            <span className="text-[11px] font-mono text-[#E1DCC9]/30 leading-none">
+            <span className="text-[11px] font-mono text-[#686868] leading-none">
               {String(current + 1).padStart(2, "0")}
             </span>
             <AnimatePresence mode="wait">
@@ -113,34 +103,32 @@ export default function Showcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.3 }}
-                className="text-sm font-semibold text-[#E1DCC9]/80 font-[Space_Grotesk] tracking-wide uppercase"
+                className="text-sm font-semibold text-[#171717] font-[Space_Grotesk] tracking-wide uppercase"
               >
                 {slide.label}
               </motion.span>
             </AnimatePresence>
           </div>
 
-          {/* Arrow buttons — sides */}
+          {/* Arrows */}
           <button
             onClick={prev}
             aria-label="Previous asset"
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#000000]/50 border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:bg-[#000000]/80 hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 backdrop-blur-sm"
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#F2F1EC]/80 border border-[rgba(23,23,23,0.12)] text-[#686868] hover:text-[#B58B42] hover:border-[rgba(181,139,66,0.4)] transition-all duration-200 backdrop-blur-sm"
           >
             <ChevronLeft />
           </button>
           <button
             onClick={next}
             aria-label="Next asset"
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#000000]/50 border border-[rgba(225,220,201,0.15)] text-[#E1DCC9]/60 hover:text-[#E1DCC9] hover:bg-[#000000]/80 hover:border-[rgba(225,220,201,0.4)] transition-all duration-200 backdrop-blur-sm"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#F2F1EC]/80 border border-[rgba(23,23,23,0.12)] text-[#686868] hover:text-[#B58B42] hover:border-[rgba(181,139,66,0.4)] transition-all duration-200 backdrop-blur-sm"
           >
             <ChevronRight />
           </button>
         </motion.div>
 
-        {/* ── Navigation bar ── */}
+        {/* Navigation bar */}
         <div className="mt-5 flex items-center justify-between">
-
-          {/* Dot indicators + counter */}
           <div className="flex items-center gap-4">
             <div className="flex gap-1.5">
               {SLIDES.map((_, i) => (
@@ -150,18 +138,16 @@ export default function Showcase() {
                   aria-label={`Go to slide ${i + 1}`}
                   className={`h-0.5 rounded-full transition-all duration-300 ${
                     i === current
-                      ? "w-6 bg-[#E1DCC9]/70"
-                      : "w-3 bg-[rgba(225,220,201,0.2)] hover:bg-[rgba(225,220,201,0.4)]"
+                      ? "w-6 bg-[#B58B42]"
+                      : "w-3 bg-[rgba(23,23,23,0.18)] hover:bg-[rgba(23,23,23,0.35)]"
                   }`}
                 />
               ))}
             </div>
-            <span className="text-xs font-mono text-[#E1DCC9]/25 tracking-widest">
+            <span className="text-xs font-mono text-[#686868] tracking-widest">
               {String(current + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
             </span>
           </div>
-
-          {/* CTA */}
           <Link to="/models" className="btn btn-primary group">
             Explore Asset Library
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform">
@@ -169,24 +155,14 @@ export default function Showcase() {
             </svg>
           </Link>
         </div>
-
       </Container>
     </section>
   );
 }
 
 function ChevronLeft() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="15 18 9 12 15 6" />
-    </svg>
-  );
+  return <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>;
 }
-
 function ChevronRight() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="9 18 15 12 9 6" />
-    </svg>
-  );
+  return <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>;
 }

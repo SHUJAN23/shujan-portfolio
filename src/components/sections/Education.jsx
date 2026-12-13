@@ -79,7 +79,7 @@ export default function Education() {
       <section
         id="education"
         aria-labelledby="education-heading"
-        className="border-t border-[rgba(225,220,201,0.08)] pt-8 pb-8 lg:pt-10 lg:pb-10 bg-[#000000]"
+        className="border-t border-[rgba(23,23,23,0.08)] pt-8 pb-8 lg:pt-10 lg:pb-10 bg-[#F2F1EC]"
       >
         <Container>
           <motion.div
@@ -115,23 +115,23 @@ export default function Education() {
                     <div className="flex flex-col items-center flex-shrink-0 pt-1">
                       <span
                         aria-hidden="true"
-                        className="w-3 h-3 rounded-full bg-[#412D15] border-2 border-[rgba(225,220,201,0.35)] flex-shrink-0"
+                        className="w-3 h-3 rounded-full bg-[#B58B42] border-2 border-[rgba(23,23,23,0.2)] flex-shrink-0"
                       />
                       {i < education.length - 1 && (
                         <div
                           aria-hidden="true"
-                          className="flex-1 w-px bg-[rgba(225,220,201,0.08)] mt-2 min-h-[40px]"
+                          className="flex-1 w-px bg-[rgba(23,23,23,0.1)] mt-2 min-h-[40px]"
                         />
                       )}
                     </div>
                     <div className="flex flex-col gap-1 pb-2">
-                      <span className="text-[11px] font-mono text-[#E1DCC9]/30 tracking-wider">
+                      <span className="text-[11px] font-mono text-[#686868] tracking-wider">
                         {item.period}
                       </span>
-                      <h4 className="text-base font-semibold text-[#E1DCC9] font-[Space_Grotesk] leading-snug">
+                      <h4 className="text-base font-semibold text-[#171717] font-[Space_Grotesk] leading-snug">
                         {item.degree}
                       </h4>
-                      <p className="text-sm text-[#E1DCC9]/45 font-[Inter]">
+                      <p className="text-sm text-[#686868] font-[Inter]">
                         {item.institution}
                       </p>
                     </div>
@@ -181,20 +181,20 @@ function CertCard({ cert, index, onOpen }) {
       viewport={{ once: true, margin: "-40px" }}
       onClick={() => onOpen(cert)}
       aria-label={`View certificate: ${cert.title}`}
-      className="group w-full text-left flex items-start gap-4 p-4 rounded-xl bg-[#1F150C] border border-[rgba(225,220,201,0.1)] hover:border-[rgba(225,220,201,0.3)] transition-all duration-200 cursor-pointer"
+      className="group w-full text-left flex items-start gap-4 p-4 rounded-xl bg-[#E8E7E1] border border-[rgba(23,23,23,0.1)] hover:border-[rgba(23,23,23,0.25)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition-all duration-200 cursor-pointer"
     >
-      <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#412D15]/50 border border-[rgba(225,220,201,0.1)] flex items-center justify-center text-[#E1DCC9]/40 mt-0.5 group-hover:text-[#E1DCC9]/70 group-hover:border-[rgba(225,220,201,0.25)] transition-colors">
+      <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#D6D4CD] border border-[rgba(23,23,23,0.1)] flex items-center justify-center text-[#686868] mt-0.5 group-hover:text-[#B58B42] group-hover:border-[rgba(181,139,66,0.3)] transition-colors">
         <AwardIcon />
       </span>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-[#E1DCC9]/80 font-[Inter] leading-snug group-hover:text-[#E1DCC9] transition-colors">
+        <p className="text-sm font-medium text-[#171717] font-[Inter] leading-snug group-hover:text-[#B58B42] transition-colors">
           {cert.title}
         </p>
-        <p className="text-xs text-[#E1DCC9]/35 font-[Inter] mt-0.5">
+        <p className="text-xs text-[#686868] font-[Inter] mt-0.5">
           {cert.issuer}
         </p>
       </div>
-      <span className="flex-shrink-0 flex items-center gap-1 text-[10px] font-medium text-[#E1DCC9]/0 group-hover:text-[#E1DCC9]/40 transition-colors font-[Inter] self-center">
+      <span className="flex-shrink-0 flex items-center gap-1 text-[10px] font-medium text-[#F2F1EC]/0 group-hover:text-[#686868] transition-colors font-[Inter] self-center">
         View
         <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -267,9 +267,9 @@ function CertViewer({ cert, onClose }) {
         className="relative z-10 w-full max-w-4xl flex flex-col rounded-2xl overflow-hidden"
         style={{
           maxHeight: "92vh",
-          background: "#130d08",
-          border: "1px solid rgba(225,220,201,0.12)",
-          boxShadow: "0 32px 80px rgba(0,0,0,0.75), 0 0 0 1px rgba(225,220,201,0.04)",
+          background: "#F3F2ED",
+          border: "1px solid #DEDCD4",
+          boxShadow: "0 32px 80px rgba(0,0,0,0.18), 0 0 0 1px rgba(23,23,23,0.04)",
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -278,14 +278,14 @@ function CertViewer({ cert, onClose }) {
         <div className="flex items-start justify-between gap-4 px-5 py-4 flex-shrink-0 border-b border-[rgba(225,220,201,0.07)]">
           <div className="flex items-center gap-3 min-w-0">
             {/* Award icon */}
-            <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-[#412D15]/40 border border-[rgba(225,220,201,0.1)] flex items-center justify-center text-amber-400/70">
+            <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-[rgba(196,147,38,0.1)] border border-[#C49326]/20 flex items-center justify-center text-[#C49326]">
               <AwardIcon size={16} />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#E1DCC9] font-[Space_Grotesk] leading-snug truncate">
+              <p className="text-sm font-semibold text-[#191919] font-[Space_Grotesk] leading-snug truncate">
                 {cert.title}
               </p>
-              <p className="text-xs text-[#E1DCC9]/40 font-[Inter] mt-0.5">{cert.issuer}</p>
+              <p className="text-xs text-[#77736B] font-[Inter] mt-0.5">{cert.issuer}</p>
             </div>
           </div>
           <button
@@ -299,14 +299,14 @@ function CertViewer({ cert, onClose }) {
 
         {/* ── Certificate preview area ── */}
         <div
-          className="flex-1 overflow-auto bg-[#1a1310] min-h-0"
+          className="flex-1 overflow-auto bg-[#F3F2ED] min-h-0"
           style={{ position: "relative" }}
         >
           {/* Loading shimmer */}
           {loading && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 z-10 pointer-events-none">
               <div className="w-10 h-10 rounded-full border-2 border-amber-400/20 border-t-amber-400/70 animate-spin" />
-              <p className="text-xs text-[#E1DCC9]/30 font-[Inter]">Loading certificate…</p>
+              <p className="text-xs text-[#77736B] font-[Inter]">Loading certificate…</p>
             </div>
           )}
 
@@ -336,7 +336,7 @@ function CertViewer({ cert, onClose }) {
 
         {/* ── Toolbar ── */}
         <div className="flex-shrink-0 flex items-center justify-between gap-3 px-5 py-3 border-t border-[rgba(225,220,201,0.07)]"
-          style={{ background: "#0f0905" }}
+          style={{ background: "#F3F2ED" }}
         >
           {/* Zoom controls */}
           <div className="flex items-center gap-1">
@@ -345,7 +345,7 @@ function CertViewer({ cert, onClose }) {
               onClick={() => { setZoomIdx((i) => Math.max(0, i - 1)); setLoading(false); }}
               disabled={!canOut}
               aria-label="Zoom out"
-              className="w-8 h-8 flex items-center justify-center rounded-lg border border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/40 hover:text-amber-400 hover:border-amber-400/30 disabled:opacity-25 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#DEDCD4] text-[#77736B] hover:text-[#C49326] hover:border-[#C49326]/30 disabled:opacity-25 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -354,7 +354,7 @@ function CertViewer({ cert, onClose }) {
             </button>
 
             {/* Zoom percentage */}
-            <span className="w-14 text-center text-[11px] font-mono text-[#E1DCC9]/50 font-[Inter] tabular-nums select-none">
+            <span className="w-14 text-center text-[11px] font-mono text-[#77736B] font-[Inter] tabular-nums select-none">
               {zoom}%
             </span>
 
@@ -363,7 +363,7 @@ function CertViewer({ cert, onClose }) {
               onClick={() => { setZoomIdx((i) => Math.min(ZOOM_STEPS.length - 1, i + 1)); setLoading(false); }}
               disabled={!canIn}
               aria-label="Zoom in"
-              className="w-8 h-8 flex items-center justify-center rounded-lg border border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/40 hover:text-amber-400 hover:border-amber-400/30 disabled:opacity-25 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#DEDCD4] text-[#77736B] hover:text-[#C49326] hover:border-[#C49326]/30 disabled:opacity-25 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -384,7 +384,7 @@ function CertViewer({ cert, onClose }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open original PDF"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium font-[Inter] border border-[rgba(225,220,201,0.1)] text-[#E1DCC9]/45 hover:text-amber-400 hover:border-amber-400/30 transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium font-[Inter] border border-[#DEDCD4] text-[#77736B] hover:text-[#C49326] hover:border-[#C49326]/30 transition-all duration-200"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -422,10 +422,10 @@ function CertViewer({ cert, onClose }) {
 function NoCertPlaceholder() {
   return (
     <div className="flex flex-col items-center gap-4 py-16 text-center">
-      <div className="w-14 h-14 rounded-xl border border-[rgba(225,220,201,0.1)] flex items-center justify-center text-[#E1DCC9]/20">
+      <div className="w-14 h-14 rounded-xl border border-[#DEDCD4] flex items-center justify-center text-[#DEDCD4]">
         <AwardIcon size={24} />
       </div>
-      <p className="text-sm text-[#E1DCC9]/35 font-[Inter]">Certificate file not found</p>
+      <p className="text-sm text-[#77736B] font-[Inter]">Certificate file not found</p>
     </div>
   );
 }
@@ -435,10 +435,10 @@ function NoCertPlaceholder() {
 function ColumnHeading({ icon, label }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="w-7 h-7 rounded-lg bg-[#412D15]/50 border border-[rgba(225,220,201,0.12)] flex items-center justify-center text-[#E1DCC9]/45">
+      <span className="w-7 h-7 rounded-lg bg-[#D6D4CD] border border-[rgba(23,23,23,0.1)] flex items-center justify-center text-[#686868]">
         {icon}
       </span>
-      <h3 className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E1DCC9]/40 font-[Inter]">
+      <h3 className="text-xs font-semibold tracking-[0.12em] uppercase text-[#686868] font-[Inter]">
         {label}
       </h3>
     </div>
