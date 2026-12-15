@@ -51,6 +51,28 @@
     "model": "",
     "featured": true
   },
+   {
+    "id": "Building11",
+    "title": "Wooden House 1",
+    "category": "Buildings",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "32k tris",
+    "preview": "assets/images/models/WoodenHouse1/S1.webp",
+    "preview2": "assets/images/models/WoodenHouse1/S2.webp",
+    "preview3": "assets/images/models/WoodenHouse1/S3.webp",
+    "preview4": "assets/images/models/WoodenHouse1/S4.webp",
+    "preview5": "assets/images/models/WoodenHouse1/S5.webp",
+    "preview6": "assets/images/models/WoodenHouse1/S6.webp",
+    "model": "",
+    "featured": true
+  },
   {
     "id": "Pilory_Stock1",
     "title": "Medival Pilory_Stock",
@@ -91,6 +113,24 @@
     "featured": true
   },
   {
+    "id": "Scrolls",
+    "title": "Scrolls",
+    "category": "Props",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "8184 tris",
+    "preview": "assets/images/models/Scroll/Scroll1.webp",
+    "preview2": "assets/images/models/Scroll/Scroll2.webp",
+    "model": "",
+    "featured": true
+  },
+  {
     "id": "Banner1",
     "title": "Banner Large",
     "category": "Props",
@@ -102,9 +142,27 @@
       "Game Ready",
       "PBR"
     ],
-    "polycount": "6464k tris",
+    "polycount": "6464 tris",
     "preview": "assets/images/models/CloathLarge/Cloath1.webp",
     "preview2": "assets/images/models/CloathLarge/Cloath2.webp",
+    "model": "",
+    "featured": true
+  },
+  {
+    "id": "Banner2",
+    "title": "Banner Small",
+    "category": "Props",
+    "software": [
+      "Blender"
+    ],
+    "tags": [
+      "Low Poly",
+      "Game Ready",
+      "PBR"
+    ],
+    "polycount": "6662 tris",
+    "preview": "assets/images/models/CloathSmall/Cloath1.webp",
+    "preview2": "assets/images/models/CloathSmall/Cloath2.webp",
     "model": "",
     "featured": true
   },

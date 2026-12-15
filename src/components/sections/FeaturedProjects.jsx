@@ -74,9 +74,27 @@ export default function FeaturedProjects() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         aria-labelledby="projects-heading"
-        className="hidden lg:block relative bg-[#E8E7E1] overflow-hidden select-none"
+        className="hidden lg:block relative overflow-hidden select-none"
         style={{ height: "80vh", minHeight: "560px", maxHeight: "760px", borderTop: "1px solid rgba(23,23,23,0.08)" }}
       >
+        {/* Background image layer */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:    "url('/assets/images/BackGroundImages/HomeHeader1/b2.png')",
+            backgroundSize:     "cover",
+            backgroundPosition: "center",
+            backgroundRepeat:   "no-repeat",
+            opacity:            0.35,
+          }}
+        />
+        {/* Warm tint overlay */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#E8E7E1]/70" />
+        {/* Top fade */}
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-16 pointer-events-none" style={{ background: "linear-gradient(to bottom, #E8E7E1 0%, transparent 100%)" }} />
+        {/* Bottom fade */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 pointer-events-none" style={{ background: "linear-gradient(to top, #E8E7E1 0%, transparent 100%)" }} />
         {/* Atmospheric glow */}
         <div
           aria-hidden="true"
@@ -175,9 +193,27 @@ export default function FeaturedProjects() {
       <section
         id="projects-mobile"
         aria-labelledby="projects-heading-mobile"
-        className="lg:hidden bg-[#E8E7E1] py-14 border-t border-[rgba(23,23,23,0.08)]"
+        className="lg:hidden relative overflow-hidden py-14 border-t border-[rgba(23,23,23,0.08)]"
       >
-        <Container>
+        {/* Background image layer */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:    "url('/assets/images/BackGroundImages/HomeHeader1/b2.png')",
+            backgroundSize:     "cover",
+            backgroundPosition: "center",
+            backgroundRepeat:   "no-repeat",
+            opacity:            0.35,
+          }}
+        />
+        {/* Warm tint overlay */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#E8E7E1]/70" />
+        {/* Top fade */}
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-16 pointer-events-none" style={{ background: "linear-gradient(to bottom, #E8E7E1 0%, transparent 100%)" }} />
+        {/* Bottom fade */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 pointer-events-none" style={{ background: "linear-gradient(to top, #E8E7E1 0%, transparent 100%)" }} />
+        <Container className="relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
