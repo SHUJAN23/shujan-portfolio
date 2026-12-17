@@ -12,7 +12,8 @@
       "Solidified"
     ],
     "polycount": "32k tris",
-    "preview": "assets/images/models/Ambassdor.webp",
+    "preview": "assets/images/models/Car1/Ambassdor.webp",
+    "preview3": "assets/images/models/Car1/7.png",
     "model": "https://res.cloudinary.com/dhzbjktti/image/upload/v1791042236/Ambassidor_ubuedi.glb",
     "featured": true
   },
@@ -26,7 +27,7 @@
     "tags": [
       "Low Poly",
       "Game Ready",
-      "Solidified"
+      ""
     ],
     "polycount": "16k tris",
     "preview": "assets/images/models/Airplane.webp",

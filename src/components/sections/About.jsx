@@ -50,25 +50,27 @@ export default function About() {
       aria-labelledby="about-heading"
       className="relative pt-10 pb-8 lg:pt-14 lg:pb-10 overflow-hidden"
     >
-      {/* ── Background layer — image at ~15% opacity so text stays readable ── */}
-      {/* Using a separate absolute div means changing opacity here never         */}
-      {/* affects the foreground content.                                          */}
+      {/* ── Background image — <img> with object-fit:cover so Tailwind responsive
+           classes can control object-position per breakpoint without distortion.
+      ── */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:    "url('/assets/images/BackGroundImages/HomeHeader1/b1.png')",
-          backgroundSize:     "cover",
-          backgroundPosition: "center",
-          backgroundRepeat:   "no-repeat",
-          opacity:            0.35,     // ← tune this (0.08–0.20) for image visibility
-        }}
-      />
+        className="absolute inset-0 pointer-events-none overflow-hidden"
+        style={{ opacity: 0.35 }}
+      >
+        <img
+          src="/assets/images/BackGroundImages/HomeHeader1/b1.png"
+          alt=""
+          className="w-full h-full object-cover object-center"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
 
-      {/* Warm grayish-white base tint — sits between the image and content */}
+      {/* Warm grayish-white base tint — slightly stronger on mobile */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[#F2F1EC]/70"
+        className="absolute inset-0 pointer-events-none bg-[#F2F1EC]/80 sm:bg-[#F2F1EC]/75 lg:bg-[#F2F1EC]/70"
       />
 
       {/* Top fade — blends into the section above */}
